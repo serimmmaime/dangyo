@@ -94,7 +94,10 @@ function App(): React.JSX.Element {
             screen and then come back to see your edits.
           </Section>
           <Section title="See Your Changes">
-            <ReloadInstructions />
+            {/* <ReloadInstructions /> */}
+            <Text className="bg-blue-500 text-white font-bold text-center p-4 rounded">
+              NativeWind Test
+            </Text>
           </Section>
           <Section title="Debug">
             <DebugInstructions />
