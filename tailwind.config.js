@@ -5,7 +5,13 @@ module.exports = {
         "./src/**/*.{js,jsx,ts,tsx}",
     ],
     theme: {
-        extend: {},
+        extend: {
+            fontFamily: {
+                'paperlogy': ['"Paperlogy-4Regular"'],
+                'paperlogy-semibold': ['"Paperlogy-6SemiBold"'],
+                'pretendard': ['"PretendardVariable"'],
+            },
+        },
     },
     plugins: [],
-}
+};
