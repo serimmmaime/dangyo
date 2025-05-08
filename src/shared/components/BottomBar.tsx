@@ -59,7 +59,9 @@ export default function BottomBar({ state, navigation }: BottomBarProps) {
               <View style={iconStyle}>
                 <IconComponent width={24} height={24} />
               </View>
-              <Text className={`text-xs mt-1 ${isFocused ? "text-green-600 font-bold" : "text-gray-500"}`}>
+              <Text
+                className={`text-xs mt-1 font-paperlogy-semibold ${isFocused ? "text-[#9DB38E]" : "text-gray-500"}`}
+              >
                 {name}
               </Text>
             </TouchableOpacity>
