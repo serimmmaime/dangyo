@@ -6,6 +6,8 @@ import RegisterScreen from '@/features/register_food/pages/RegisterScreen';
 import ChallengeScreen from '@/features/challenge/pages/ChallengeScreen';
 import MyScreen from '@/features/my/pages/MyScreen';
 
+const DummyScreen = () => null;
+
 const Tab = createBottomTabNavigator();
 
 export default function Router() {
