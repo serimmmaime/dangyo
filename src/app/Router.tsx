@@ -12,7 +12,10 @@ const Tab = createBottomTabNavigator();
 
 export default function Router() {
   return (
-    <Tab.Navigator tabBar={props => <BottomBar {...props} />}>
+    <Tab.Navigator
+      tabBar={props => <BottomBar {...props} />}
+      screenOptions={{ headerShown: false }}
+    >
       <Tab.Screen name="홈" component={HomeScreen} />
       <Tab.Screen name="리포트" component={ReportScreen} />
       <Tab.Screen name="식단등록" component={RegisterScreen} />

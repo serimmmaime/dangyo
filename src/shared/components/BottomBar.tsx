@@ -63,8 +63,10 @@ export default function BottomBar({ state, navigation }: BottomBarProps) {
           const { name } = route;
           const { icon: Icon, selected: SelectedIcon, rotate } = TAB_ITEMS[index];
 
-          const IconComponent = isFocused ? SelectedIcon : Icon;
-          const iconStyle = rotate && isFocused ? { transform: [{ rotate: '45deg' }] } : undefined;
+          const isRegisterTab = name === TAB_NAMES.REGISTER;
+          const showSelected = isRegisterTab ? modalVisible : isFocused;
+          const IconComponent = showSelected ? SelectedIcon : Icon;
+          const iconStyle = rotate && showSelected ? { transform: [{ rotate: '45deg' }] } : undefined;
 
           return (
             <TouchableOpacity
@@ -76,7 +78,7 @@ export default function BottomBar({ state, navigation }: BottomBarProps) {
               <View style={iconStyle}>
                 <IconComponent width={24} height={24} />
               </View>
-              <Text className={`text-xs mt-1 font-paperlogy-semibold ${isFocused ? 'text-[#9DB38E]' : 'text-gray-500'}`}>
+              <Text className={`text-xs mt-1 font-paperlogy-semibold ${showSelected ? 'text-[#9DB38E]' : 'text-gray-500'}`}>
                 {name === TAB_NAMES.REGISTER ? '식단등록' : name}
               </Text>
             </TouchableOpacity>
