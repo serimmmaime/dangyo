@@ -1,16 +1,14 @@
 import React from 'react';
-import { SafeAreaView, View, Text } from 'react-native';
+import { SafeAreaView, View, Text, ScrollView } from 'react-native';
 import TitleTopBar from '@/shared/components/TitleTopBar';
-
+import GoalCard from '@/features/home/components/GoalCard';
 export default function HomeScreen() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <TitleTopBar />
-      
-      <View style={{ flex: 1, padding: 16 }}>
-        <Text className="font-pretendard text-lg">텍스트 적용 테스트</Text>
-        <Text className="font-paperlogy text-lg">텍스트 적용 테스트</Text>
-      </View>
+      <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 32 }}>
+        <GoalCard glucoseMin={70} glucoseMax={180} carbs={100} protein={0} fat={0} sugar={0} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
