@@ -20,12 +20,12 @@ export default function GoalCard({
   sugar,
 }: GoalCardProps) {
   return (
-    <View className="w-[365px] h-auto bg-[#7BA888] rounded-[16px] mt-4 overflow-visible relative pb-2">
+    <View className="w-[365px] h-[125px] bg-[#7BA888] rounded-[16px] mt-4 overflow-visible relative pb-2">
       <View className="absolute -top-[25px] -left-[25px] z-20">
         <SpaceCat width={99} height={99} />
       </View>
       {/* 카드 내부 컨텐츠 */}
-      <View className="flex-1 pl-[65px] pr-2 pt-2">
+      <View className="flex-1 pl-[65px] pr-2 justify-center">
         <Text className="text-white text-[24px] font-paperlogy-semibold mb-1">나의 목표</Text>
         <View className="flex-row items-center mb-1">
           <View className="bg-white/20 rounded-[20px] h-[25px] justify-center px-2 mr-1 flex-row items-center">
