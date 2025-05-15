@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native';
+import React from 'react';
+import {View, Text} from 'react-native';
 import SpaceCat from '@/shared/assets/images/cat_main.svg';
 
 interface GoalCardProps {
@@ -49,16 +50,15 @@ export default function GoalCard({
 
           <View className="flex-row flex-wrap justify-between flex-1">
             {[
-              { label: '탄', color: '#C2D1A4', value: carbs },
-              { label: '당', color: '#6D7D4F', value: sugar },
-              { label: '단', color: '#81A969', value: protein },
-              { label: '지', color: '#4B5320', value: fat },
-            ].map(({ label, color, value }, index) => (
+              {label: '탄', color: '#C2D1A4', value: carbs},
+              {label: '당', color: '#4B5320', value: sugar},
+              {label: '단', color: '#81A969', value: protein},
+              {label: '지', color: '#6D7D4F', value: fat},
+            ].map(({label, color, value}, index) => (
               <View key={index} className="flex-row items-center mb-2 w-[48%]">
                 <View
                   className="w-[25px] h-[25px] rounded-full items-center justify-center mr-2"
-                  style={{ backgroundColor: color }}
-                >
+                  style={{backgroundColor: color}}>
                   <Text className="text-black text-[12px] font-bold font-pretendard text-center leading-[25px]">
                     {label}
                   </Text>

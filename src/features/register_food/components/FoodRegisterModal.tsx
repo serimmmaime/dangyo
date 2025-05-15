@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import CommonModal from '@/shared/components/common/modals/CommonModal';
 import ModalButton from '@/shared/components/common/buttons/ModalButton';
