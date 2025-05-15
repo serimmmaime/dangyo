@@ -6,6 +6,26 @@ module.exports = {
     ],
     theme: {
         extend: {
+            colors: {
+                avocado: '#7BA888',
+                'avocado-2': '#C2D1A4',
+                avocadoLight: '#D6DBAE',
+                'secondary-200': '#C1DCAF',
+                yogurt: '#FFF3D9',
+                'yogurt-2': '#FFFAF0',
+                mint: '#AFDCD3',
+                white: '#FFFFFF',
+                black: '#000000',
+                'gray-4': '#D1D1D6',
+                'gray-6': '#F2F2F7',
+                'gray-500': '#6A7282',
+                'gray-600': '#4A5565',
+                redLight: '#FF6E6E',
+                red: '#FF3B30',
+                orange: '#FF9500',
+                pink: '#FF2D55',
+                brown: '#A2845E',
+            },
             fontFamily: {
                 'paperlogy': ['"Paperlogy-4Regular"'],
                 'paperlogy-semibold': ['"Paperlogy-6SemiBold"'],

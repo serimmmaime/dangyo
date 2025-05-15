@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import {View, Text, Pressable} from 'react-native';
 import NotificationIcon from '@/shared/assets/icons/notification.svg';
 
 export default function TitleTopBar() {
@@ -8,7 +8,10 @@ export default function TitleTopBar() {
       <Text className="text-[20px] font-paperlogy-semibold text-[#111]">
         DANGYO
       </Text>
-      <Pressable onPress={() => { /* 알림 이동 등 */ }}>
+      <Pressable
+        onPress={() => {
+          /* 알림 이동 등 */
+        }}>
         <NotificationIcon width={24} height={24} />
       </Pressable>
     </View>
