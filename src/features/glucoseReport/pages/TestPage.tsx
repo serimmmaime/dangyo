@@ -1,7 +1,7 @@
 import {View, Text} from 'react-native';
 import {styled} from 'nativewind';
 import TopBar from '../../../shared/components/topBar';
-import ReportTap from '../components/reportTap';
+import ReportTap from '../components/ReportTap';
 import ConnectedDeviceInfo from '../components/ConnectedDeviceInfo';
 
 const StyledView = styled(View);
