@@ -38,6 +38,7 @@ interface BottomBarProps {
 
 export default function BottomBar({ state, navigation }: BottomBarProps) {
   const [modalVisible, setModalVisible] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const onTabPress = (name: string, route: any, isFocused: boolean) => {
     if (name === TAB_NAMES.REGISTER) {
@@ -92,6 +93,11 @@ export default function BottomBar({ state, navigation }: BottomBarProps) {
         onSelect={(type: string) => {
           setModalVisible(false);
           navigation.navigate('RegisterScreen', { type });
+        }}
+        onImageSelected={(uri: string) => {
+          setSelectedImage(uri);
+          setModalVisible(false);
+          // 필요하다면 navigation.navigate('식단등록', { selectedImage: uri }) 등 추가 동작
         }}
       />
     </>
