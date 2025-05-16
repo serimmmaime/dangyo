@@ -38,7 +38,7 @@ spring:
     access_expiration_time: 43200000               # 12?? (1000*60*60*12)
     refresh_expiration_time: 2592000000
   datasource:
-    url: jdbc:mysql://localhost:3301/${AUTH_USER_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
+    url: jdbc:mysql://${MYSQL_HOST}:${AUTH_USER_MYSQL_PORT}/${AUTH_USER_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
     username: root
     password: ${MYSQL_ROOT_PASSWORD}
     hikari:
