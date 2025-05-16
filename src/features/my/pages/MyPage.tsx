@@ -1,5 +1,5 @@
-import LogoutCompletedPage from '@/features/user/pages/LogoutCompletedPage';
+import SignUpPage from '@/features/user/pages/SignUpPage';
 
 export default function MyPage() {
-  return <LogoutCompletedPage />;
+  return <SignUpPage />;
 }
