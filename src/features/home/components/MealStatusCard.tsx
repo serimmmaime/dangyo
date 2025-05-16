@@ -53,7 +53,7 @@ export default function MealStatusCard({
     { label: '탄', color: '#C2D1A4', value: carbs },
     { label: '단', color: '#81A969', value: protein },
     { label: '지', color: '#6D7D4F', value: fat },
-    { label: '당', color: '#4B5320', value: sugar },
+    { label: '당', color: '#D4DD46', value: sugar },
   ];
 
   return (
@@ -61,7 +61,14 @@ export default function MealStatusCard({
       {/* 상단 타이틀 */}
       <Text className="text-[22px] font-pretendard font-bold text-avocado mb-2">식단현황</Text>
       {/* 원형 progress + 고양이 */}
-      <View className="items-center justify-center mb-2 relative" style={{ height: 200 }}>
+      <View
+        className="mb-2 relative"
+        style={{
+          height: 200,
+          width: 200,
+          alignSelf: 'center', // 가로 중앙 정렬
+        }}
+      >
         <Svg width={200} height={200}>
           <Circle
             cx={100}
@@ -88,13 +95,21 @@ export default function MealStatusCard({
         <View
           style={{
             position: 'absolute',
-            left: '50%',
-            top: '50%',
-            transform: [{ translateX: -80 }, { translateY: -73 }], // 146/2 = 73
+            left: 100,
+            top: 100,
             zIndex: 2,
           }}
         >
-          <CatFood width={146} height={146} />
+          <CatFood
+            width={177}
+            height={177}
+            style={{
+              transform: [
+                { translateX: -177 / 2 },
+                { translateY: -177 / 2 },
+              ],
+            }}
+          />
         </View>
       </View>
       {/* 칼로리 */}
