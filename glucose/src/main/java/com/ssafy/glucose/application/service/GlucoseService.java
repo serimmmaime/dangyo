@@ -280,19 +280,31 @@ public class GlucoseService {
 		}
 	}
 
-	public List<GlucoseDto> getSpikeEgvs(int dexcomId) {
+	public List<GlucoseDto> getSpikeEgvs(int dexcomId, String startDate, String endDate) {
+		if (startDate == null || endDate == null) {
+			log.error("getMyEgvs: 기간 파라미터 누락");
+			throw new BusinessException(GlobalErrorCodes.DEXCOM205_INVALID_PERIOD);
+		}
+
+		log.info("getMyEgvs: dexcomId={}, startDate={}, endDate={}", dexcomId, startDate, endDate);
+
+		DateTimeFormatter formatter = DateTimeFormatter.ISO_DATE_TIME;
+		LocalDateTime start = LocalDateTime.parse(startDate, formatter);
+		LocalDateTime end = LocalDateTime.parse(endDate, formatter);
+
 		try {
-			List<Glucose> entities = glucoseRepository.findByCgm_DexcomId(dexcomId);
+			List<Glucose> entities = glucoseRepository
+				.findByCgm_DexcomIdAndRecordedAtBetween(dexcomId, start, end);
 			List<Glucose> spikes = new ArrayList<>();
 
 			for(int i = 0 ; i < entities.size() - 3 ; i++) {
-				Glucose start = entities.get(i);
-				Glucose end = entities.get(i + 3);
+				Glucose head = entities.get(i);
+				Glucose tail = entities.get(i + 3);
 
-				int delta = start.getValue() - end.getValue();
+				int delta = head.getValue() - tail.getValue();
 
 				if(delta >= 30) {
-					spikes.add(end);
+					spikes.add(tail);
 				}
 			}
 
