@@ -15,7 +15,7 @@ spring:
   application:
     name: notification
   datasource:
-    url: jdbc:mysql://localhost:3309/${NOTIFICATION_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
+    url: jdbc:mysql://${MYSQL_HOST}:${NOTIFICATION_MYSQL_PORT}/${NOTIFICATION_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
     username: root
     password: ${MYSQL_ROOT_PASSWORD}
     hikari:

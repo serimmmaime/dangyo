@@ -8,13 +8,17 @@ import com.ssafy.dangyo.meal.repository.MealGoalRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 @Service
 @RequiredArgsConstructor
 public class MealGoalService {
 
     private final MealGoalRepository mealGoalRepository;
 
-    public void save(Integer userId, MealGoalRequest request) {
+    String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    public MealGoalResponse save(Integer userId, MealGoalRequest request) {
         MealGoal goal = MealGoal.builder()
                 .userId(userId)
                 .standardWeight(request.getStandardWeight())
@@ -23,10 +27,19 @@ public class MealGoalService {
                 .goalProtein(request.getGoalProtein())
                 .goalFat(request.getGoalFat())
                 .goalSugar(request.getGoalSugar())
-                .createdAt(request.getCreatedAt())
+                .createdAt(now)
                 .build();
 
         mealGoalRepository.save(goal);
+
+        return MealGoalResponse.builder()
+                .standardWeight(goal.getStandardWeight())
+                .goalCalories(goal.getGoalCalories())
+                .goalCarbs(goal.getGoalCarbs())
+                .goalProtein(goal.getGoalProtein())
+                .goalFat(goal.getGoalFat())
+                .goalSugar(goal.getGoalSugar())
+                .build();
     }
 
     public MealGoalResponse getLatest(Integer userId) {
@@ -34,7 +47,6 @@ public class MealGoalService {
                 .orElseThrow(() -> new RuntimeException("No meal goal found"));
 
         return MealGoalResponse.builder()
-                .standardWeight(goal.getStandardWeight())
                 .goalCalories(goal.getGoalCalories())
                 .goalCarbs(goal.getGoalCarbs())
                 .goalProtein(goal.getGoalProtein())
@@ -55,4 +67,6 @@ public class MealGoalService {
 
         mealGoalRepository.save(goal);
     }
+
+
 }

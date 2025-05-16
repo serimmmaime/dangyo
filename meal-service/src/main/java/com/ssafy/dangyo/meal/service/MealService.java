@@ -63,6 +63,17 @@ public class MealService {
                 log.info("base64 image 수: {}", dto.getBase64Images() == null ? "null" : dto.getBase64Images().size());
             }
 
+            if (dto.getImageUrls() != null && !dto.getImageUrls().isEmpty()) {
+                List<MealImage> urlImages = dto.getImageUrls().stream()
+                        .map(url -> MealImage.builder()
+                                .meal(savedMeal)
+                                .imageUrl(url)
+                                .build())
+                        .toList();
+                mealImageRepository.saveAll(urlImages);
+                log.info("url image 수: {}", urlImages.size());
+            }
+
         } catch (JsonProcessingException e) {
             throw new RuntimeException("식단 JSON 변환 오류", e);
         }
@@ -180,4 +191,46 @@ public class MealService {
         return dto;
     }
 
+    public List<MealResponse> getMealsByIndex(Integer userId, String datePrefix, Integer mealIndex) {
+        List<Meal> meals = mealRepository.findMealsByIndexAndDate(userId, datePrefix, mealIndex);
+        return meals.stream()
+                .map(this::convertToResponse)
+                .collect(Collectors.toList());
+    }
+
+    private MealResponse convertToResponse(Meal meal) {
+        List<MealResponse.MealFoodDto> foods = null;
+        try {
+            foods = objectMapper.readValue(
+                    meal.getMealItems(),
+                    objectMapper.getTypeFactory().constructCollectionType(List.class, MealResponse.MealFoodDto.class)
+            );
+        } catch (Exception e) {
+            throw new RuntimeException("mealItems 파싱 실패", e);
+        }
+
+        List<MealImage> images = mealImageRepository.findByMeal(meal);
+
+        List<String> imageUrls = images.stream()
+                .map(MealImage::getImageUrl)
+                .filter(url -> url != null)
+                .toList();
+
+        List<String> base64Images = images.stream()
+                .map(MealImage::getImageBase64)
+                .filter(base64 -> base64 != null)
+                .toList();
+
+        return MealResponse.builder()
+                .mealId(meal.getMealId())
+                .userId(meal.getUserId())
+                .mealIndex(meal.getMealIndex())
+                .mealTime(meal.getMealTime())
+                .createdAt(meal.getCreatedAt())
+                .memo(meal.getMemo())
+                .foods(foods)
+                .imageUrls(imageUrls)
+                .base64Images(base64Images)
+                .build();
+    }
 }

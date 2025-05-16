@@ -18,13 +18,12 @@ public class SwaggerConfig {
                         .title("Dangyo BFF API")
                         .version("1.0.0")
                         .description("Swagger for Dangyo BFF"))
-                .addSecurityItem(new SecurityRequirement().addList("BearerAuth"))
+                .addSecurityItem(new SecurityRequirement().addList("X-User-Id"))
                 .components(new Components()
-                        .addSecuritySchemes("BearerAuth",
+                        .addSecuritySchemes("X-User-Id",
                                 new SecurityScheme()
-                                        .name("Authorization")
-                                        .type(SecurityScheme.Type.HTTP)
-                                        .scheme("bearer")
-                                        .bearerFormat("JWT")));
+                                        .name("X-User-Id")
+                                        .type(SecurityScheme.Type.APIKEY)
+                                        .in(SecurityScheme.In.HEADER)));
     }
 }

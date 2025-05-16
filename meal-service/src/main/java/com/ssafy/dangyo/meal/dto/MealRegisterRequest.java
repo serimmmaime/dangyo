@@ -14,6 +14,7 @@ public class MealRegisterRequest {
     private List<String> imageUrls;       // S3나 서버 경로
     private List<String> base64Images;    // 원본 인코딩된 base64 이미지
 
+
     @Data
     public static class MealFoodDto {
         private String name;            // 음식 이름
