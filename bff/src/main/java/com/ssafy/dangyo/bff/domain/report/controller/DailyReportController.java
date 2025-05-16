@@ -13,11 +13,11 @@ public class DailyReportController {
     private final DailyReportService dailyReportService;
 
     @GetMapping("/daily")
-    public DailyReportResponse generateDailyReport(
+    public DailyReportResponse generateDailySummary(
             @RequestHeader("X-User-Id") String userIdHeader,
             @RequestParam String date
     ) {
         int userId = Integer.parseInt(userIdHeader);
-        return dailyReportService.generateReport(userId, date);
+        return dailyReportService.generateDailySummary(userId, date);
     }
 }

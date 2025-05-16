@@ -6,7 +6,6 @@ import java.util.List;
 @Data
 public class MealUpdateRequest {
 
-    private Integer userId;
     private String mealTime;
     private Integer mealIndex;
     private String memo;
