@@ -1,16 +1,19 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import CommonModal from '@/shared/components/common/modals/CommonModal';
 import ModalButton from '@/shared/components/common/buttons/ModalButton';
 import CameraIcon from '@/shared/assets/icons/camera.svg';
 import AlbumIcon from '@/shared/assets/icons/album.svg';
-import { launchCamera } from 'react-native-image-picker';
-import { requestCameraPermission, requestGalleryPermission } from '@/shared/utils/permissions';
-import { useNavigation } from '@react-navigation/native';
-import type { CompositeNavigationProp } from '@react-navigation/native';
-import type { StackNavigationProp } from '@react-navigation/stack';
-import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
-import type { RegisterStackParamList } from '../pages/types';
-import type { RootTabParamList } from '@/types/navigation';
+import {launchCamera} from 'react-native-image-picker';
+import {
+  requestCameraPermission,
+  requestGalleryPermission,
+} from '@/shared/utils/permissions';
+import {useNavigation} from '@react-navigation/native';
+import type {CompositeNavigationProp} from '@react-navigation/native';
+import type {StackNavigationProp} from '@react-navigation/stack';
+import type {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
+import type {RegisterStackParamList} from '../pages/types';
+import type {RootTabParamList} from '@/types/navigation';
 
 interface FoodRegisterModalProps {
   visible: boolean;
@@ -82,10 +85,14 @@ export default function FoodRegisterModal({
         <Text className="text-lg font-paperlogy-semibold text-center mb-4">
           식단 기록 방식 선택
         </Text>
-        <ModalButton onPress={handleCamera} icon={<CameraIcon width={20} height={20} />}>
+        <ModalButton
+          onPress={handleCamera}
+          icon={<CameraIcon width={20} height={20} />}>
           사진 찍기
         </ModalButton>
-        <ModalButton onPress={handleGallery} icon={<AlbumIcon width={20} height={20} />}>
+        <ModalButton
+          onPress={handleGallery}
+          icon={<AlbumIcon width={20} height={20} />}>
           앨범에서 선택하기
         </ModalButton>
         <TouchableOpacity className="mt-4" onPress={onClose}>
@@ -94,4 +101,4 @@ export default function FoodRegisterModal({
       </View>
     </CommonModal>
   );
-} 
+}
