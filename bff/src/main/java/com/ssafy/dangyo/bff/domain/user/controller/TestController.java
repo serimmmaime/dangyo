@@ -20,7 +20,7 @@ public class TestController {
 	@GetMapping("/test")
 	public Mono<InfoDto.Response> getInfo(
 		@RequestHeader("Authorization") String authorization,
-		@RequestHeader("userId") int userId
+		@RequestHeader("X-User-Id") int userId
 	) {
 		return testService.getInfo(authorization, userId);
 	}
@@ -28,7 +28,7 @@ public class TestController {
 	@GetMapping("/test2")
 	public Mono<?> getTest(
 		@RequestHeader("Authorization") String authorization,
-		@RequestHeader("userId") int userId
+		@RequestHeader("X-User-Id") int userId
 	) {
 		return testService.getTest(authorization, userId);
 	}

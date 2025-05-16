@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssafy.dangyo.bff.domain.food.dto.FoodRegisterRequest;
 import com.ssafy.dangyo.bff.domain.meal.dto.*;
+import com.ssafy.dangyo.bff.global.s3.S3Uploader;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.MultipartBodyBuilder;
@@ -21,11 +22,24 @@ public class MealService {
     private final WebClient gptWebClient;
     private final WebClient foodWebClient;
     private final WebClient mealWebClient;
+    private final S3Uploader s3Uploader;
 
     // [1] 이미지 기반 음식명 추출
-    public String analyzeImage(MultipartFile[] images) {
+    public ImageAnalyzeResponse analyzeImage(String userId,MultipartFile[] images) {
+        List<String> foodNames = new ArrayList<>();
+        List<String> imageUrls = new ArrayList<>();
+
         for (MultipartFile image : images) {
             try {
+                // 1. base64 인코딩
+                byte[] bytes = image.getBytes();
+                String base64 = Base64.getEncoder().encodeToString(bytes);
+
+                // 2. S3 업로드 → imageUrl 생성
+                String imageUrl = s3Uploader.uploadBase64Image(base64);
+                imageUrls.add(imageUrl);
+
+                // 3. GPT 분석
                 MultipartBodyBuilder builder = new MultipartBodyBuilder();
                 builder.part("images", image.getResource());
 
@@ -37,17 +51,24 @@ public class MealService {
                         .bodyToMono(String.class)
                         .block();
 
-                if (result != null && !result.isBlank()) return result;
+                if (result != null && !result.isBlank()) {
+                    foodNames.addAll(Arrays.stream(result.split(","))
+                            .map(String::trim)
+                            .toList());
+                }
 
             } catch (Exception e) {
-                e.printStackTrace();
+                throw new RuntimeException("이미지 분석 실패", e);
             }
         }
-        return "";
+        return ImageAnalyzeResponse.builder()
+                .foodNames(foodNames)
+                .imageUrls(imageUrls)
+                .build();
     }
 
     // [2] 이미지 기반 식단 등록
-    public MealRegisterResponse registerImage(ImageRegisterRequest request) {
+    public MealRegisterResponse registerImage(String userIdHeader, ImageRegisterRequest request) {
         String responseText = gptWebClient.post()
                 .uri("/api/v1/gpt/analyze-nutrition")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -59,7 +80,7 @@ public class MealService {
         Map<String, Map<String, Object>> nutritionMap;
         try {
             ObjectMapper mapper = new ObjectMapper();
-            nutritionMap = mapper.readValue(responseText, new TypeReference<>() {}); // ✅ JSON Map 구조로 파싱
+            nutritionMap = mapper.readValue(responseText, new TypeReference<>() {}); //  Map 구조로 파싱
         } catch (Exception e) {
             throw new RuntimeException("GPT 응답 파싱 실패", e);
         }
@@ -71,16 +92,21 @@ public class MealService {
                 nutritionMap
         );
 
+        // [3] ]S3에 base64 이미지 업로드 → imageUrl 리스트 생성
+        List<String> imageUrls = s3Uploader.uploadBase64Images(request.getBase64Images());
+
+        // [4] meal-service에 식단 등록 요청
         Map<String, Object> payload = new HashMap<>();
-        payload.put("userId", 1);
         payload.put("mealTime", request.getMealTime());
         payload.put("mealIndex", request.getMealIndex());
         payload.put("memo", request.getMemo());
         payload.put("foods", response.getFoods());
         payload.put("base64Images", request.getBase64Images());
+        payload.put("imageUrls", imageUrls);
 
         mealWebClient.post()
                 .uri("/api/v1/meals/register")
+                .header("X-User-Id", userIdHeader)
                 .bodyValue(payload)
                 .retrieve()
                 .bodyToMono(Void.class)
@@ -91,7 +117,7 @@ public class MealService {
         return response;
     }
 
-    public MealRegisterResponse registerManual(ManualRegisterRequest request) {
+    public MealRegisterResponse registerManual(String userIdHeader, ManualRegisterRequest request) {
         String responseText = gptWebClient.post()
                 .uri("/api/v1/gpt/analyze-nutrition")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -103,7 +129,7 @@ public class MealService {
         Map<String, Map<String, Object>> nutritionMap;
         try {
             ObjectMapper mapper = new ObjectMapper();
-            nutritionMap = mapper.readValue(responseText, new TypeReference<>() {}); // ✅ Map 구조로 파싱
+            nutritionMap = mapper.readValue(responseText, new TypeReference<>() {}); // Map 구조로 파싱
         } catch (Exception e) {
             throw new RuntimeException("GPT 응답 파싱 실패", e);
         }

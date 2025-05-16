@@ -2,7 +2,6 @@ package com.ssafy.dangyo.bff.domain.report.controller;
 
 import com.ssafy.dangyo.bff.domain.report.dto.DailyReportResponse;
 import com.ssafy.dangyo.bff.domain.report.service.DailyReportService;
-// import com.ssafy.dangyo.bff.global.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,11 +14,10 @@ public class DailyReportController {
 
     @GetMapping("/daily")
     public DailyReportResponse generateDailyReport(
-            @RequestHeader("Authorization") String token,
+            @RequestHeader("X-User-Id") String userIdHeader,
             @RequestParam String date
     ) {
-        // int userId = JwtUtil.parse(token).get("userId", Integer.class);
-        int userId = 1;
+        int userId = Integer.parseInt(userIdHeader);
         return dailyReportService.generateReport(userId, date);
     }
 }

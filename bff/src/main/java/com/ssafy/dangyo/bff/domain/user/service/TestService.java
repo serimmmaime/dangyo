@@ -20,7 +20,7 @@ public class TestService {
 			.get()
 			.uri("/info")
 			.header(HttpHeaders.AUTHORIZATION, authorization)
-			.header("userId", String.valueOf(userId))
+			.header("X-User-Id", String.valueOf(userId))
 			.retrieve()
 			.bodyToMono(InfoDto.Response.class);
 	}
@@ -30,7 +30,7 @@ public class TestService {
 			.get()
 			.uri("/info")
 			.header(HttpHeaders.AUTHORIZATION, authorization)
-			.header("userId", String.valueOf(userId))
+			.header("X-User-Id", String.valueOf(userId))
 			.retrieve()
 			.bodyToMono(InfoDto.Response.class)
 			.block();
@@ -38,7 +38,7 @@ public class TestService {
 			.get()
 			.uri("/hello")
 			.header(HttpHeaders.AUTHORIZATION, authorization)
-			.header("userId", String.valueOf(userId))
+			.header("X-User-Id", String.valueOf(userId))
 			.retrieve()
 			.bodyToMono(String.class)
 			.block();

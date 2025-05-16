@@ -6,7 +6,7 @@ spring:
     name: bff
 
 services:
-  user: ${BASE_URL}:8081/api/v1/authuser
+  user: ${BASE_URL}:8081
   glucose: ${BASE_URL}:8082
   food: ${BASE_URL}:8083
   meal: ${BASE_URL}:8084
@@ -41,3 +41,13 @@ eureka:
       defaultZone: ${BASE_URL}:8761/eureka
   instance:
     prefer-ip-address: true
+
+cloud:
+  aws:
+    region:
+      static: ap-northeast-2
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    s3:
+      bucket: dangyo
