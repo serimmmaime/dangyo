@@ -2,6 +2,7 @@ package com.ssafy.dangyo.bff.domain.meal.service;
 
 import com.ssafy.dangyo.bff.domain.meal.dto.MealGoalRequest;
 import com.ssafy.dangyo.bff.domain.meal.dto.MealGoalResponse;
+import com.ssafy.dangyo.bff.domain.meal.dto.MealGoalUpdateRequest;
 import com.ssafy.dangyo.bff.domain.user.dto.UserInfoResponse;
 import com.ssafy.dangyo.bff.global.util.UserGoalUtil;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,7 @@ public class MealGoalService {
 
         MealGoalRequest request = new MealGoalRequest();
         request.setCreatedAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
+        request.setStandardWeight(stdWeight);
         request.setGoalCalories(goalCalories);
         request.setGoalCarbs(carbs);
         request.setGoalProtein(protein);
@@ -42,5 +44,22 @@ public class MealGoalService {
                 .bodyToMono(MealGoalResponse.class)
                 .block();
     }
+
+    public void updateMealGoal(Integer userId, MealGoalUpdateRequest req) {
+        float calories = req.getGoalCarbs() * 4f
+                + req.getGoalProtein() * 4f
+                + req.getGoalFat() * 9f;
+        req.setGoalCalories(calories);
+        req.setCreatedAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+
+        mealWebClient.put()
+                .uri("/meal-goal/update")
+                .header("X-User-Id", String.valueOf(userId))
+                .bodyValue(req)
+                .retrieve()
+                .toBodilessEntity()
+                .block();
+    }
+
 
 }

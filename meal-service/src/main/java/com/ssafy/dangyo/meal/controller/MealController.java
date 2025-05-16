@@ -49,11 +49,4 @@ public class MealController {
         return ResponseEntity.ok(mealService.getMealById(mealId));
     }
 
-    @GetMapping("/daily")
-    public DailyReportRequest getDailyMealReport(
-            @RequestParam int userId,
-            @RequestParam String date
-    ) {
-        return mealService.getDailyReport(userId, date);
-    }
 }
