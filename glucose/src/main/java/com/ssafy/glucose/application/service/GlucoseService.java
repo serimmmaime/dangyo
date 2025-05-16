@@ -280,6 +280,31 @@ public class GlucoseService {
 		}
 	}
 
+	public List<GlucoseDto> getSpikeEgvs(int dexcomId) {
+		try {
+			List<Glucose> entities = glucoseRepository.findByCgm_DexcomId(dexcomId);
+			List<Glucose> spikes = new ArrayList<>();
+
+			for(int i = 0 ; i < entities.size() - 3 ; i++) {
+				Glucose start = entities.get(i);
+				Glucose end = entities.get(i + 3);
+
+				int delta = start.getValue() - end.getValue();
+
+				if(delta >= 30) {
+					spikes.add(end);
+				}
+			}
+
+			return spikes.stream()
+				.map(GlucoseConverter::EntityToDto)
+				.toList();
+		} catch (Exception e) {
+			log.error("getMyAllEgvs: DB 조회 실패 (dexcomId={})", dexcomId, e);
+			throw new BusinessException(GlobalErrorCodes.INTERNAL_SERVER_ERROR);
+		}
+	}
+
 	public Map<String, Long> getGlucoseLevelCounts(int dexcomId) {
 		log.info("getGlucoseLevelCounts: dexcomId={}", dexcomId);
 		try {

@@ -142,6 +142,16 @@ public class CGMController {
 	}
 
 	/**
+	 * 기간 내 혈당 스파이크 조회
+	 */
+	@GetMapping("/spike")
+	public ResponseEntity<List<GlucoseDto>> getSpikeEgvs(
+		@RequestParam int dexcomId) {
+		List<GlucoseDto> result = glucoseService.getSpikeEgvs(dexcomId);
+		return ResponseEntity.ok(result);
+	}
+
+	/**
 	 * 혈당 구간별 통계 (LOW / NORMAL / HIGH)
 	 */
 	@GetMapping("/level")
