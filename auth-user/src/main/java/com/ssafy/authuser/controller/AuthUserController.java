@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.ssafy.authuser.dto.InfoDto;
 import com.ssafy.authuser.dto.SocialSignupDto;
 import com.ssafy.authuser.security.AuthService;
+import com.ssafy.authuser.service.ImageService;
 import com.ssafy.authuser.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -24,22 +26,30 @@ import lombok.RequiredArgsConstructor;
 public class AuthUserController {
 	private final AuthService authService;
 	private final UserService userService;
+	private final ImageService imageService;
+
 
 	@PostMapping("/signup")
-	public ResponseEntity<SocialSignupDto.Response> Signup(@RequestHeader("userId") int userId, @RequestBody SocialSignupDto.Request requestDto) {
+	public ResponseEntity<SocialSignupDto.Response> Signup(@RequestHeader("X-User-Id") int userId, @RequestBody SocialSignupDto.Request requestDto) {
 		SocialSignupDto.Response result = authService.signup(userId, requestDto);
 		return ResponseEntity.ok(result);
 	}
 
 	@GetMapping("/info")
- 	public ResponseEntity<InfoDto.Response> findUserInfo(@RequestHeader("userId") int userId) {
+ 	public ResponseEntity<InfoDto.Response> findUserInfo(@RequestHeader("X-User-Id") int userId) {
 		InfoDto.Response result = userService.findByUserId(userId);
 		return ResponseEntity.ok(result);
 	}
 
 	@PatchMapping("/info")
-	public ResponseEntity<InfoDto.Response> updateUserInfo(@RequestHeader("userId") int userId, @RequestBody InfoDto.Request requestDto) {
+	public ResponseEntity<InfoDto.Response> updateUserInfo(@RequestHeader("X-User-Id") int userId, @RequestBody InfoDto.Request requestDto) {
 		InfoDto.Response result = userService.updateUserInfo(userId, requestDto);
 		return ResponseEntity.ok(result);
+	}
+
+	@PatchMapping("/profile")
+	public ResponseEntity<?> updateProfile(@RequestHeader("X-User-Id") int userId, @RequestBody MultipartFile file) {
+		imageService.saveImage(userId, file);
+		return ResponseEntity.ok().build();
 	}
 }

@@ -7,7 +7,8 @@ public class InfoDto {
 	public record Request(
 		String nickname,
 		float height,
-		float weight
+		float weight,
+		String diabetes
 	){}
 
 	@Builder
@@ -17,6 +18,7 @@ public class InfoDto {
 		boolean gender,
 		String birthdate,
 		float height,
-		float weight
+		float weight,
+		String diabetes
 	){}
 }

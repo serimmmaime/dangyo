@@ -59,3 +59,11 @@ springdoc:
 openapi:
   service:
     url: ${BASE_URL}:8000
+
+aws:
+  s3:
+    bucket: dangyo
+    region: ap-northeast-2
+    credentials:
+      accessKey: ${***REMOVED***}
+      secretKey: ${***REMOVED***}
