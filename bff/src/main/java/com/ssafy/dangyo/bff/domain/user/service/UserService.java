@@ -12,12 +12,10 @@ public class UserService {
 
     private final WebClient authUserWebClient;
 
-    @Value("${external.service.authuser.userinfo-endpoint:/users/goals}")
-    private String userInfoEndpoint;
-
     public UserInfoResponse getUserInfo(Integer userId) {
         return authUserWebClient.get()
-                .uri("/users/{userId}", userId)
+                .uri("/api/v1/authuser/goals")
+                .header("X-User-Id", String.valueOf(userId))
                 .retrieve()
                 .bodyToMono(UserInfoResponse.class)
                 .block();

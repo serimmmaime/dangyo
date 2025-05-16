@@ -17,13 +17,9 @@ public class MealGoalController {
     private final MealGoalService mealGoalService;
 
     @PostMapping("/set")
-    public MealGoalResponse setMealGoal(@RequestHeader("X-User-Id") String userIdHeader,
-                                    @RequestBody MealGoalRequest request) {
+    public MealGoalResponse setMealGoal(@RequestHeader("X-User-Id") String userIdHeader) {
         Integer userId = Integer.parseInt(userIdHeader);
         UserInfoResponse userInfo = userService.getUserInfo(userId);
-        return mealGoalService.setMealGoal(userId, userInfo, request);
+        return mealGoalService.setMealGoal(userId, userInfo);
     }
-
-
-
 }

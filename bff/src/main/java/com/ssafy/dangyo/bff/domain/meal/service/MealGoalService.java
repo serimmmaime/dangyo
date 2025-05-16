@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 @Service
@@ -16,28 +18,29 @@ public class MealGoalService {
 
     private final WebClient mealWebClient;
 
-    public MealGoalResponse setMealGoal(Integer userId, UserInfoResponse userInfo, MealGoalRequest request) {
+    public MealGoalResponse setMealGoal(Integer userId, UserInfoResponse userInfo) {
         float stdWeight = UserGoalUtil.calculateStandardWeight(userInfo.getHeight(), userInfo.getGender());
-        float goalCalories = Optional.ofNullable(request.getGoalCalories()).orElse(stdWeight * 30);
-        float carbs   = Optional.ofNullable(request.getGoalCarbs()).orElse((goalCalories * 0.5f) / 4f);
-        float protein = Optional.ofNullable(request.getGoalProtein()).orElse((goalCalories * 0.3f) / 4f);
-        float fat     = Optional.ofNullable(request.getGoalFat()).orElse((goalCalories * 0.2f) / 9f);
-        float sugar   = Optional.ofNullable(request.getGoalSugar()).orElse((goalCalories * 0.1f) / 4f);
+        float goalCalories = stdWeight * 30;
+        float carbs   = (goalCalories * 0.5f) / 4f;
+        float protein = (goalCalories * 0.3f) / 4f;
+        float fat     = (goalCalories * 0.2f) / 9f;
+        float sugar   = (goalCalories * 0.1f) / 4f;
 
-        MealGoalRequest completed = new MealGoalRequest();
-        completed.setCreatedAt(request.getCreatedAt());
-        completed.setGoalCalories(goalCalories);
-        completed.setGoalCarbs(carbs);
-        completed.setGoalProtein(protein);
-        completed.setGoalFat(fat);
-        completed.setGoalSugar(sugar);
+        MealGoalRequest request = new MealGoalRequest();
+        request.setCreatedAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
+        request.setGoalCalories(goalCalories);
+        request.setGoalCarbs(carbs);
+        request.setGoalProtein(protein);
+        request.setGoalFat(fat);
+        request.setGoalSugar(sugar);
 
         return mealWebClient.post()
                 .uri("/meal-goal/set")
                 .header("X-User-Id", String.valueOf(userId))
-                .bodyValue(completed)
+                .bodyValue(request)
                 .retrieve()
                 .bodyToMono(MealGoalResponse.class)
                 .block();
     }
+
 }
