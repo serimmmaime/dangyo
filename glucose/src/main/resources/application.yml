@@ -1,0 +1,65 @@
+server:
+  port: 8082
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${BASE_URL}:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+spring:
+  application:
+    name: glucose
+
+  datasource:
+    url: jdbc:mysql://localhost:${GLUCOSE_MYSQL_PORT}/${GLUCOSE_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
+    username: root
+    password: ${MYSQL_ROOT_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      initialization-fail-timeout: -1
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        hibernate.jdbc.batch_size: 50
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        show_sql: true
+        format_sql: true
+        use_sql_comments: true
+        default_batch_fetch_size: 1000
+      open-in-view: false
+
+springdoc:
+  api-docs:
+    version: openapi_3_1
+    enabled: true
+    path: /v3/api-docs/api/v1/glucose
+    # 게이트웨이 라우팅에서 prefix를 제거하지 않았다면 해당 설정을 추가
+  enable-spring-security: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+openapi:
+  service:
+    url: ${BASE_URL}:8000
+
+dexcom:
+  client-id: ${CLIENT_ID}
+  client-secret: ${CLIENT_SECRET}
+  redirect-uri: ${REDIRECT_URI}
+  client-id-sendbox: ${CLIENT_ID_SENDBOX}
+  client-secret-sendbox: ${CLIENT_SECRET_SENDBOX}
+  redirect-uri-sendbox: ${REDIRECT_URI_SENDBOX}

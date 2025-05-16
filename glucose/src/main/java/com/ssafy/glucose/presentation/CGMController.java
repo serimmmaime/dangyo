@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -122,9 +123,9 @@ public class CGMController {
 	/**
 	 * 기간별 내 혈당 데이터 조회
 	 */
-	@GetMapping("/my")
+	@GetMapping("/my/{dexcomId}")
 	public ResponseEntity<List<GlucoseDto>> getMyEgvs(
-		@RequestParam int dexcomId,
+		@PathVariable int dexcomId,
 		@RequestParam String startDate,
 		@RequestParam String endDate) {
 		List<GlucoseDto> result = glucoseService.getMyEgvs(dexcomId, startDate, endDate);
@@ -134,22 +135,32 @@ public class CGMController {
 	/**
 	 * 전체 내 혈당 데이터 조회
 	 */
-	@GetMapping("/all")
+	@GetMapping("/all/{dexcomId}")
 	public ResponseEntity<List<GlucoseDto>> getMyAllEgvs(
-		@RequestParam int dexcomId) {
+		@PathVariable int dexcomId) {
 		List<GlucoseDto> result = glucoseService.getMyAllEgvs(dexcomId);
+		return ResponseEntity.ok(result);
+	}
+
+	/**
+	 * 기간 내 혈당 스파이크 조회
+	 */
+	@GetMapping("/spike/{dexcomId}")
+	public ResponseEntity<List<GlucoseDto>> getSpikeEgvs(
+		@PathVariable int dexcomId,
+		@RequestParam String startDate,
+		@RequestParam String endDate) {
+		List<GlucoseDto> result = glucoseService.getSpikeEgvs(dexcomId, startDate, endDate);
 		return ResponseEntity.ok(result);
 	}
 
 	/**
 	 * 혈당 구간별 통계 (LOW / NORMAL / HIGH)
 	 */
-	@GetMapping("/level")
+	@GetMapping("/level/{dexcomId}")
 	public ResponseEntity<Map<String, Long>> getGlucoseLevelCounts(
-		@RequestParam int dexcomId) {
+		@PathVariable int dexcomId) {
 		Map<String, Long> result = glucoseService.getGlucoseLevelCounts(dexcomId);
 		return ResponseEntity.ok(result);
 	}
 }
-
-

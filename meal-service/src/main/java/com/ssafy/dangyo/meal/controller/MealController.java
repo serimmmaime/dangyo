@@ -51,4 +51,5 @@ public class MealController {
     public ResponseEntity<MealResponse> getById(@PathVariable int mealId) {
         return ResponseEntity.ok(mealService.getMealById(mealId));
     }
+
 }

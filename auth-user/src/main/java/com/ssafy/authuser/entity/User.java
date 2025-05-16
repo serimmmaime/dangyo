@@ -44,4 +44,7 @@ public class User {
 
 	@Column
 	private String socialInfo;
+
+	@Column
+	private String diabetes;
 }

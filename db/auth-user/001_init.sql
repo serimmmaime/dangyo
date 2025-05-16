@@ -12,7 +12,8 @@ CREATE TABLE `user` (
 	`height`	FLOAT	NULL,
 	`weight`	FLOAT	NULL,
 	`created_at`	VARCHAR(19)	NULL,
-	`social_info`	VARCHAR(100)	NULL	COMMENT 'SNS 계정 정보(토큰 등)'
+	`social_info`	VARCHAR(100)	NULL	COMMENT 'SNS 계정 정보(토큰 등)',
+	`diabetes` VARCHAR(30) NULL
 );
 
 CREATE TABLE `auth_social` (

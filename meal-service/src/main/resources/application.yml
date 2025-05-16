@@ -6,7 +6,7 @@ spring:
     name: meal
 
   datasource:
-    url: jdbc:mysql://localhost:${MEAL_MYSQL_PORT:3304}/${MEAL_MYSQL_DATABASE:dangyo_meal}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://${MYSQL_HOST}:${MEAL_MYSQL_PORT}/${MEAL_MYSQL_DATABASE:dangyo_meal}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
     username: ${MYSQL_USERNAME}
     password: ${MYSQL_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
