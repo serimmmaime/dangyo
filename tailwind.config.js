@@ -25,6 +25,10 @@ module.exports = {
                 orange: '#FF9500',
                 pink: '#FF2D55',
                 brown: '#A2845E',
+                carbs: '#C2D1A4',
+                sugar: '#4B5320',
+                protein: '#81A969',
+                fat: '#6D7D4F',
             },
             fontFamily: {
                 'paperlogy': ['"Paperlogy-4Regular"'],
