@@ -3,11 +3,12 @@ import { View, FlatList, Image, TouchableOpacity, ActivityIndicator, Text } from
 import { CameraRoll, PhotoIdentifier } from '@react-native-camera-roll/camera-roll';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RegisterStackParamList } from './types';
-
-// RootTabParamList import 필요
 import type { RootTabParamList } from '@/types/navigation';
 import type { CompositeNavigationProp } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+
+console.log('CameraRoll 모듈:', CameraRoll);
+console.log('CameraRoll.getPhotos:', CameraRoll?.getPhotos);
 
 type GalleryPageProps = CompositeNavigationProp<
   StackScreenProps<RegisterStackParamList, 'GalleryPage'>['navigation'],
