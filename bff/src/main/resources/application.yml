@@ -15,7 +15,7 @@ services:
   report: ${BASE_URL}:8087
   challenge: ${BASE_URL}:8088
   notification: ${BASE_URL}:8089
-  test: ${BASE_URL}:9999/test
+  test: ${BASE_URL}:9999
 
 
 jwt:

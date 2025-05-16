@@ -11,6 +11,9 @@ eureka:
     fetch-registry: true
     service-url:
       defaultZone: ${BASE_URL}:8761/eureka
+#  instance:
+#    prefer-ip-address: true
+#    ip-address: ${IP_ADDRESS}
 
 springdoc:
   api-docs:

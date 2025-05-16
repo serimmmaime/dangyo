@@ -24,6 +24,10 @@ spring:
     name: api-gateWay
   cloud:
     gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
       globalcors:
         corsConfigurations:
           '[/**]': # 모든 경로에 대해
