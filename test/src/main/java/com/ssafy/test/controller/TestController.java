@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/test")
 public class TestController {
 	@GetMapping()
-	public String test(@RequestHeader("userId") int userId) {
+	public String test(@RequestHeader("X-User-Id") int userId) {
 		return "Test" + userId;
 	}
 
