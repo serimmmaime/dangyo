@@ -14,4 +14,6 @@ import java.util.List;
 public class ImageAnalyzeResponse {
     private List<String> foodNames;
     private List<String> imageUrls;
+    private List<String> base64Images;
+
 }

@@ -34,6 +34,16 @@ public class Report {
     @Column(name = "sugar", nullable = false)
     private float sugar;
 
+    private Float goalCarbs;
+    private Float goalProtein;
+    private Float goalFat;
+    private Float goalSugar;
+
+    private Float rateCarbs;
+    private Float rateProtein;
+    private Float rateFat;
+    private Float rateSugar;
+
     @Column(name = "summary", columnDefinition = "TEXT", nullable = false)
     private String summary;
 

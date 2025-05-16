@@ -1,5 +1,6 @@
 package com.ssafy.dangyo.bff.domain.meal.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
@@ -8,12 +9,14 @@ import java.util.List;
 @Data
 public class ImageRegisterRequest {
 
+
     private String mealTime;       // 예: "2025-05-07 08:00"
     private Integer mealIndex;     // 1: 아침, 2: 점심, 3: 저녁, 4+: 간식
     private String memo;           // 선택 사항
 
 
     private List<FoodAmountDto> foods;
+
     private List<String> base64Images; // 원본 인코딩된 base64 이미지
     private List<String> imageUrls;  // S3 업로드된 이미지 URL
 

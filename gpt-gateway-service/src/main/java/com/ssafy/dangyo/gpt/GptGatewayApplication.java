@@ -1,4 +1,4 @@
-package com.dangyo.gpt;
+package com.ssafy.dangyo.gpt;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -6,7 +6,6 @@ import java.util.List;
 @Data
 public class MealRegisterRequest {
 
-    private Integer userId;             // 사용자 ID
     private String mealTime;         // 식사 시간 (예: "2025-05-08 08:00")
     private Integer mealIndex;       // 1=아침, 2=점심, 3=저녁, 4+=간식
     private String memo;             // 사용자 메모 (선택)
