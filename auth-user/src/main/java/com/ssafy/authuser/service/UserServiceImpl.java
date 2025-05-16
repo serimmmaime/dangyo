@@ -27,6 +27,7 @@ public class UserServiceImpl implements UserService {
 			.birthdate(user.getBirthdate())
 			.height(user.getHeight())
 			.weight(user.getWeight())
+			.diabetes(user.getDiabetes())
 			.build();
 
 		return result;
@@ -42,6 +43,7 @@ public class UserServiceImpl implements UserService {
 		String updatedNickname = user.getNickname();
 		float updatedHeight = user.getHeight();
 		float updatedWeight = user.getWeight();
+		String updatedDiabetes = user.getDiabetes();
 
 		if (requestDto.nickname() != null) {
 			updatedNickname = requestDto.nickname();
@@ -55,10 +57,15 @@ public class UserServiceImpl implements UserService {
 			updatedWeight = requestDto.weight();
 		}
 
+		if (requestDto.diabetes() != null) {
+			updatedDiabetes = requestDto.diabetes();
+		}
+
 		User updatedUser = user.toBuilder()
 			.nickname(updatedNickname)
 			.height(updatedHeight)
 			.weight(updatedWeight)
+			.diabetes(updatedDiabetes)
 			.build();
 		userRepository.save(updatedUser);
 
@@ -69,6 +76,7 @@ public class UserServiceImpl implements UserService {
 			.birthdate(updatedUser.getBirthdate())
 			.height(updatedUser.getHeight())
 			.weight(updatedUser.getWeight())
+			.diabetes(updatedUser.getDiabetes())
 			.build();
 		return result;
 	}

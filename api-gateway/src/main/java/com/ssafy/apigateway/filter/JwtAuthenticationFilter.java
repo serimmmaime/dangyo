@@ -38,7 +38,7 @@ public class JwtAuthenticationFilter implements GatewayFilter {
 		ServerHttpRequest mutated = req.mutate()
 			.header("X-User-Type", socialType)
 			.header("X-User-Account", socialAccount)
-			.header("userId", userId)
+			.header("X-User-Id", userId)
 			.build();
 
 		return chain.filter(exchange.mutate().request(mutated).build());
