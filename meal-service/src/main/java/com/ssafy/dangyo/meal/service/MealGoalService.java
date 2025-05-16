@@ -21,6 +21,7 @@ public class MealGoalService {
     public MealGoalResponse save(Integer userId, MealGoalRequest request) {
         MealGoal goal = MealGoal.builder()
                 .userId(userId)
+                .standardWeight(request.getStandardWeight())
                 .goalCalories(request.getGoalCalories())
                 .goalCarbs(request.getGoalCarbs())
                 .goalProtein(request.getGoalProtein())
@@ -32,6 +33,7 @@ public class MealGoalService {
         mealGoalRepository.save(goal);
 
         return MealGoalResponse.builder()
+                .standardWeight(goal.getStandardWeight())
                 .goalCalories(goal.getGoalCalories())
                 .goalCarbs(goal.getGoalCarbs())
                 .goalProtein(goal.getGoalProtein())
@@ -65,4 +67,6 @@ public class MealGoalService {
 
         mealGoalRepository.save(goal);
     }
+
+
 }

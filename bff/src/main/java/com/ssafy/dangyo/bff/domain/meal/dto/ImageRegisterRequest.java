@@ -15,6 +15,7 @@ public class ImageRegisterRequest {
 
     private List<FoodAmountDto> foods;
     private List<String> base64Images; // 원본 인코딩된 base64 이미지
+    private List<String> imageUrls;  // S3 업로드된 이미지 URL
 
     @Data
     public static class FoodAmountDto {

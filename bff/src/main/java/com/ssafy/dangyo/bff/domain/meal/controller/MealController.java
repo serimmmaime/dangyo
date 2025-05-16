@@ -31,24 +31,30 @@ public class MealController {
             @ApiResponse(responseCode = "200", description = "이미지 분석 성공"),
             @ApiResponse(responseCode = "400", description = "이미지 분석 요청 오류"),
     })
-    public ResponseEntity<String> analyzeImage(@RequestPart MultipartFile[] images) {
-        String foodNames = mealService.analyzeImage(images);
-        return ResponseEntity.ok(foodNames);
+    public ResponseEntity<ImageAnalyzeResponse> analyzeImage(
+            @RequestHeader("X-User-Id") String userId,
+            @RequestPart MultipartFile[] images) {
+        ImageAnalyzeResponse response = mealService.analyzeImage(userId, images);
+        return ResponseEntity.ok(response);
     }
 
     // 이미지 기반 최종 식단 등록
     @Operation(summary = "이미지 기반 최종 식단 등록")
     @PostMapping("/image/register")
-    public ResponseEntity<MealRegisterResponse> registerImage(@RequestBody ImageRegisterRequest request) {
-        MealRegisterResponse response = mealService.registerImage(request);
+    public ResponseEntity<MealRegisterResponse> registerImage(
+            @RequestHeader("X-User-Id") String userIdHeader,
+            @RequestBody ImageRegisterRequest request) {
+        MealRegisterResponse response = mealService.registerImage(userIdHeader, request);
         return ResponseEntity.ok(response);
     }
 
     // 수기 입력 기반 식단 등록
     @Operation(summary = "수기 입력 기반 식단 등록")
     @PostMapping("/manual")
-    public ResponseEntity<MealRegisterResponse> registerManual(@RequestBody ManualRegisterRequest request) {
-        MealRegisterResponse response = mealService.registerManual(request);
+    public ResponseEntity<MealRegisterResponse> registerManual(
+            @RequestHeader("X-User-Id") String userIdHeader,
+            @RequestBody ManualRegisterRequest request) {
+        MealRegisterResponse response = mealService.registerManual(userIdHeader, request);
         return ResponseEntity.ok(response);
     }
 }

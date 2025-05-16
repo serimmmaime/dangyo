@@ -41,3 +41,13 @@ eureka:
       defaultZone: ${BASE_URL}:8761/eureka
   instance:
     prefer-ip-address: true
+
+cloud:
+  aws:
+    region:
+      static: ap-northeast-2
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    s3:
+      bucket: dangyo
