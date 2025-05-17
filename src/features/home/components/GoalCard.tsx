@@ -51,7 +51,7 @@ export default function GoalCard({
           <View className="flex-row flex-wrap justify-between flex-1">
             {[
               {label: '탄', color: '#C2D1A4', value: carbs},
-              {label: '당', color: '#4B5320', value: sugar},
+              {label: '당', color: '#D4DD46', value: sugar},
               {label: '단', color: '#81A969', value: protein},
               {label: '지', color: '#6D7D4F', value: fat},
             ].map(({label, color, value}, index) => (
