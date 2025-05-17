@@ -1,4 +1,11 @@
-import {View, Text, Image, TouchableOpacity, Alert} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  Alert,
+  Linking,
+} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {styled} from 'nativewind';
 // import {useNavigation} from '@react-navigation/native';
@@ -11,9 +18,14 @@ const StyledTouchable = styled(TouchableOpacity);
 export default function SignUpPage() {
   //   const navigation = useNavigation();
 
-  const handleKakaoLogin = () => {
-    Alert.alert('카카오 로그인 버튼 클릭됨', 'OAuth 연동 예정');
-    // 추후 Kakao OAuth API 연동
+  const handleKakaoLogin = async () => {
+    const url = 'http://192.168.0.30:8000/oauth2/authorization/kakao';
+    const supported = await Linking.canOpenURL(url);
+    if (supported) {
+      await Linking.openURL(url);
+    } else {
+      Alert.alert('링크를 열 수 없습니다:', url);
+    }
   };
 
   return (

@@ -1,5 +1,4 @@
 import {View, Text} from 'react-native';
-import {styled} from 'nativewind';
 
 import ArrowUp from '@/shared/assets/images/arrow_drop_up.svg';
 import ArrowDown from '@/shared/assets/images/arrow_drop_down.svg';
@@ -35,15 +34,14 @@ export default function GlucoseLevel({value, trend}: GlucoseLevelProps) {
         mg/dL
       </StyledText>
 
-      {/* SVG 아이콘 렌더링 */}
       <TrendIcon
-        width={20} // 원하는 크기로 조절 가능
-        height={20}
+        width={16}
+        height={16}
         fill={iconColor}
         style={{
           position: 'absolute',
-          right: 20,
-          top: 70,
+          right: 24,
+          top: 80,
         }}
       />
     </StyledView>
