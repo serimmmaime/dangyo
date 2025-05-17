@@ -222,4 +222,10 @@ public class CGMService {
 		return "success";
 	}
 
+	public int getDexcomId(int userId) {
+		int dexcomId = cgmRepository.findByUserId(userId)
+				.orElseThrow(() -> new BusinessException(GlobalErrorCodes.DEXCOM_NOT_FOUND)).getDexcomId();
+
+		return dexcomId;
+	}
 }
