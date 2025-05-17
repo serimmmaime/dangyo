@@ -11,13 +11,19 @@ interface ModalButtonProps extends TouchableOpacityProps {
 export default function ModalButton({ onPress, children, icon, style, ...rest }: ModalButtonProps) {
   return (
     <TouchableOpacity
-      className="w-[320px] self-center bg-[#9DB38E] rounded-xl py-3 mb-2 flex-row items-center justify-center"
+      className="w-[320px] self-center bg-[#9DB38E] rounded-xl py-3 mb-2 flex-row items-center relative"
       onPress={onPress}
       activeOpacity={0.8}
       style={style}
     >
-      {icon && <View className="mr-2">{icon}</View>}
-      <Text className="text-black font-paperlogy-semibold">{children}</Text>
+      {icon && (
+        <View className="absolute left-8">
+          {icon}
+        </View>
+      )}
+      <Text className="flex-1 text-left text-black font-pretendard font-bold pl-20">
+        {children}
+      </Text>
     </TouchableOpacity>
   );
 } 

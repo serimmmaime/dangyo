@@ -82,7 +82,7 @@ export default function FoodRegisterModal({
   return (
     <CommonModal visible={visible} onClose={onClose}>
       <View className="w-full items-center">
-        <Text className="text-lg font-paperlogy-semibold text-center mb-4">
+        <Text className="text-lg font-pretendard font-bold text-center mb-4">
           식단 기록 방식 선택
         </Text>
         <ModalButton
