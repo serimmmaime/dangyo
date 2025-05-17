@@ -47,6 +47,7 @@ public class MealGoalService {
                 .orElseThrow(() -> new RuntimeException("No meal goal found"));
 
         return MealGoalResponse.builder()
+                .standardWeight(goal.getStandardWeight())
                 .goalCalories(goal.getGoalCalories())
                 .goalCarbs(goal.getGoalCarbs())
                 .goalProtein(goal.getGoalProtein())

@@ -35,7 +35,7 @@ public class Meal {
     @Column(name = "meal_items", length = 3000)
     private String mealItems; // 음식 목록 및 영양 정보 (JSON)
 
-    @Column(name = "base64_images", columnDefinition = "TEXT")
+    @Column(name = "base64_images", columnDefinition = "LONGTEXT")
     private String base64Images;
 
     @Column(name = "image_urls", columnDefinition = "TEXT")

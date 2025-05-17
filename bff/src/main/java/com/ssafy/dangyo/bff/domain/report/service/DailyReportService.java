@@ -21,7 +21,7 @@ public class DailyReportService {
         return Period.between(LocalDate.parse(birthDate), LocalDate.now()).getYears();
     }
 
-    public DailyReportResponse generateReport(int userId, String date) {
+    public DailyReportResponse generateDailySummary(int userId, String date) {
         // 1. 사용자 정보 조회 (성별 + 생년 → 나이)
         UserInfoResponse userInfo = authUserWebClient.get()
                 .uri("/users/" + userId)

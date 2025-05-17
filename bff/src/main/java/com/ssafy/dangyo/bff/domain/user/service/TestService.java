@@ -18,7 +18,7 @@ public class TestService {
 	public Mono<InfoDto.Response> getInfo(String authorization, int userId) {
 		return authUserWebClient
 			.get()
-			.uri("/info")
+			.uri("/api/v1/authuser/info")
 			.header(HttpHeaders.AUTHORIZATION, authorization)
 			.header("X-User-Id", String.valueOf(userId))
 			.retrieve()
@@ -28,7 +28,7 @@ public class TestService {
 	public Mono<?> getTest(String authorization, int userId) {
 		InfoDto.Response info = authUserWebClient
 			.get()
-			.uri("/info")
+			.uri("/api/v1/authuser//info")
 			.header(HttpHeaders.AUTHORIZATION, authorization)
 			.header("X-User-Id", String.valueOf(userId))
 			.retrieve()
@@ -36,7 +36,7 @@ public class TestService {
 			.block();
 		String test = testWebClient
 			.get()
-			.uri("/hello")
+			.uri("/test/hello")
 			.header(HttpHeaders.AUTHORIZATION, authorization)
 			.header("X-User-Id", String.valueOf(userId))
 			.retrieve()

@@ -28,12 +28,14 @@ public class MealService {
     public ImageAnalyzeResponse analyzeImage(String userId,MultipartFile[] images) {
         List<String> foodNames = new ArrayList<>();
         List<String> imageUrls = new ArrayList<>();
+        List<String> base64Images = new ArrayList<>();
 
         for (MultipartFile image : images) {
             try {
                 // 1. base64 인코딩
                 byte[] bytes = image.getBytes();
                 String base64 = Base64.getEncoder().encodeToString(bytes);
+                base64Images.add(base64);
 
                 // 2. S3 업로드 → imageUrl 생성
                 String imageUrl = s3Uploader.uploadBase64Image(base64);
@@ -64,6 +66,7 @@ public class MealService {
         return ImageAnalyzeResponse.builder()
                 .foodNames(foodNames)
                 .imageUrls(imageUrls)
+                .base64Images(base64Images)
                 .build();
     }
 

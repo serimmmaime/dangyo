@@ -14,22 +14,25 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 @Slf4j
 @RestController
-@RequestMapping("/meals")
+@RequestMapping("api/v1/meals")
 @RequiredArgsConstructor
 public class MealController {
 
     private final MealService mealService;
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody MealRegisterRequest requestDto) {
+    public ResponseEntity<MealResponse> register(@RequestHeader("X-User-Id") Integer userId,
+                                           @RequestBody MealRegisterRequest requestDto) {
         log.info("식단 등록 요청 들어옴: {}", requestDto);
-        mealService.registerMeal(requestDto);
-        return ResponseEntity.ok("식단 등록 완료");
+        MealResponse response = mealService.registerMeal(userId, requestDto);
+        return ResponseEntity.ok(response);
     }
 
     @PutMapping("/update/{mealId}")
-    public ResponseEntity<String> update(@PathVariable int mealId, @RequestBody MealUpdateRequest requestDto) {
-        mealService.updateMeal(mealId, requestDto);
+    public ResponseEntity<String> update(@RequestHeader("X-User-Id") Integer userId,
+                                         @PathVariable int mealId,
+                                         @RequestBody MealUpdateRequest requestDto) {
+        mealService.updateMeal(userId, mealId, requestDto);
         return ResponseEntity.ok("식단 수정 완료");
     }
 
@@ -49,11 +52,4 @@ public class MealController {
         return ResponseEntity.ok(mealService.getMealById(mealId));
     }
 
-    @GetMapping("/daily")
-    public DailyReportRequest getDailyMealReport(
-            @RequestParam int userId,
-            @RequestParam String date
-    ) {
-        return mealService.getDailyReport(userId, date);
-    }
 }
