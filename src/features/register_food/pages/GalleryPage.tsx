@@ -29,7 +29,7 @@ export default function GalleryPage({ navigation }: { navigation: GalleryPagePro
   }, []);
 
   const handleSelect = (uri: string) => {
-    navigation.navigate('식단등록', { selectedImage: uri });
+    navigation.replace('RegisterMain', { selectedImage: uri });
   };
 
   if (loading) {
