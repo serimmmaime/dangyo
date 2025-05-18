@@ -1,6 +1,6 @@
 import {Dimensions, View} from 'react-native';
-import {LineChart} from 'react-native-gifted-charts';
 import {styled} from 'nativewind';
+import {LineChart} from 'react-native-gifted-charts';
 
 const StyledView = styled(View);
 
@@ -23,31 +23,29 @@ const TodayGlucoseGraph = () => {
 
   return (
     <StyledView className="bg-white p-4 rounded-lg">
-      <View style={{paddingLeft: 140}}>
-        <LineChart
-          data={glucoseData}
-          thickness={4}
-          color="#000000"
-          hideDataPoints
-          curved
-          spacing={40}
-          initialSpacing={20}
-          endSpacing={0}
-          yAxisOffset={50}
-          noOfSections={3}
-          yAxisTextStyle={{color: '#000'}}
-          yAxisLabelWidth={80}
-          xAxisLabelTextStyle={{color: '#000'}}
-          xAxisColor="#ccc"
-          yAxisColor="#ccc"
-          rulesColor="#eee"
-          rulesType="solid"
-          showXAxisIndices
-          xAxisIndicesHeight={1}
-          xAxisIndicesWidth={1}
-          xAxisIndicesColor="#ccc"
-        />
-      </View>
+      <LineChart
+        data={glucoseData}
+        thickness={4}
+        color="#000000"
+        hideDataPoints
+        curved
+        spacing={40}
+        initialSpacing={20}
+        endSpacing={0}
+        yAxisOffset={50}
+        noOfSections={3}
+        yAxisTextStyle={{color: '#000'}}
+        yAxisLabelWidth={50}
+        xAxisLabelTextStyle={{color: '#000'}}
+        xAxisColor="#ccc"
+        yAxisColor="#ccc"
+        rulesColor="#eee"
+        rulesType="solid"
+        showXAxisIndices
+        xAxisIndicesHeight={1}
+        xAxisIndicesWidth={1}
+        xAxisIndicesColor="#ccc"
+      />
     </StyledView>
   );
 };

@@ -14,7 +14,9 @@ interface StatItemProps {
 const StatItem = ({label, value, hasHelp}: StatItemProps) => (
   <StyledView className="flex-row justify-between items-center mb-2">
     <StyledView className="flex-row items-center">
-      <StyledText className="text-lg text-black">{label}</StyledText>
+      <StyledText className="text-base text-black font-medium">
+        {label}
+      </StyledText>
       {hasHelp && (
         <MaterialIcons
           name="help"
@@ -37,8 +39,8 @@ export default function GlucoseStatistics() {
       <StatItem label="CGM 활성 시간" value="100%" />
       <StatItem label="예상당화혈색소" value="5.7%" />
       <StatItem label="평균 혈당" value="100 mg/dL" />
-      <StatItem label="CV" value="16.6%<36%" hasHelp />
-      <StatItem label="SD" value="17 mg/dL" hasHelp />
+      <StatItem label="CV" value="16.6%<36%" />
+      <StatItem label="SD" value="17 mg/dL" />
     </StyledView>
   );
 }

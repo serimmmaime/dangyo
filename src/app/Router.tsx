@@ -16,7 +16,7 @@ function ReportStackPage() {
   return (
     <ReportStack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName="TestPage">
+      initialRouteName="GlucoseReportPage">
       <ReportStack.Screen
         name="GlucoseReportPage"
         component={GlucoseReportPage}

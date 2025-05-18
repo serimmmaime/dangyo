@@ -1,19 +1,22 @@
 import {View, Text, Pressable} from 'react-native';
 import {styled} from 'nativewind';
-// import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {ReportStackParamList} from '@/navigation/types';
 
 const StyledView = styled(View);
 const StyledPressable = styled(Pressable);
 const StyledText = styled(Text);
 
 export default function ReportTab() {
-  //   const navigation = useNavigation();
-  const [activeTab, setActiveTab] = useState('glucose'); // 'glucose' or 'diet'
+  const navigation =
+    useNavigation<NativeStackNavigationProp<ReportStackParamList>>();
+  const [activeTab, setActiveTab] = useState<'glucose' | 'diet'>('glucose');
 
   const handleGlucoseReport = () => {
     setActiveTab('glucose');
-    // navigation.navigate('GlucoseReport');
+    navigation.navigate('GlucoseReportPage');
   };
 
   const handleDietReport = () => {
@@ -21,26 +24,24 @@ export default function ReportTab() {
   };
 
   return (
-    <StyledView className="flex-1 items-center justify-center bg-white">
+    <StyledView className="items-center bg-white mt-0">
       <StyledView className="flex-row space-x-6">
-        {/* 혈당리포트 버튼 */}
         <StyledPressable
           onPress={handleGlucoseReport}
-          className={`bg-mint px-8 py-4 rounded-2xl ${
+          className={`bg-mint px-6 py-4 rounded-2xl ${
             activeTab === 'diet' ? 'opacity-30' : ''
           }`}>
-          <StyledText className="text-lg font-semibold text-black">
+          <StyledText className="text-xl font-semibold text-black">
             혈당리포트
           </StyledText>
         </StyledPressable>
 
-        {/* 식단리포트 버튼 */}
         <StyledPressable
           onPress={handleDietReport}
-          className={`bg-secondary-200 px-8 py-4 rounded-2xl ${
+          className={`bg-secondary-200 px-6 py-4 rounded-2xl ${
             activeTab === 'glucose' ? 'opacity-30' : ''
           }`}>
-          <StyledText className="text-lg font-semibold text-black">
+          <StyledText className="text-xl font-semibold text-black">
             식단리포트
           </StyledText>
         </StyledPressable>
