@@ -23,6 +23,7 @@ module.exports = {
                 'gray-500': '#6A7282',
                 'gray-600': '#4A5565',
                 grayHyphen: '#606060',
+                lightGray: '#FAFAFA',
                 red: '#FF3B30',
                 redLight: '#FF6E6E',
                 orange: '#FF9500',
@@ -32,6 +33,7 @@ module.exports = {
                 sugar: '#D4DD46',
                 protein: '#81A969',
                 fat: '#6D7D4F',
+                calorie: '#FFF1D6',
             },
             fontFamily: {
                 'paperlogy': ['"Paperlogy-4Regular"'],

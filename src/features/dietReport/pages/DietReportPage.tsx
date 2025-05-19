@@ -1,7 +1,9 @@
-import {View, ScrollView} from 'react-native';
+import {View, ScrollView, Text} from 'react-native';
 import {styled} from 'nativewind';
 import TopBar from '@/shared/components/topBar';
 import ReportTab from '@/features/glucoseReport/components/ReportTab';
+import MealSection from '../components/MealSection';
+import IntakeRatio from '../components/IntakeRatio';
 const StyledView = styled(View);
 
 export default function DietReportPage() {
@@ -17,7 +19,40 @@ export default function DietReportPage() {
         }}
         showsVerticalScrollIndicator={false}>
         <ReportTab />
-        {/* 여기에 식단리포트용 컴포넌트 추가 예정 */}
+        <View className="mt-8">
+            <Text className="text-[20px] font-paperlogy-semibold mb-4">섭취 비율</Text>
+            <IntakeRatio
+              items={[
+                { label: '탄수화물', value: 180, goal: 200, percent: 90, color: 'bg-carbs', unit: 'g' },
+                { label: '단백질', value: 50, goal: 100, percent: 50, color: 'bg-protein', unit: 'g' },
+                { label: '지방', value: 90, goal: 75, percent: 120, color: 'bg-fat', unit: 'g' },
+                { label: '당류', value: 22, goal: 44, percent: 50, color: 'bg-sugar', unit: 'g' },
+                { label: '칼로리', value: 1800, goal: 2000, percent: 90, color: 'bg-calorie', unit: 'kcal' },
+              ]}
+            />
+          </View>
+        <View className="mt-8">
+          <MealSection mealType="아침" hasRecord={false} />
+          <MealSection
+            mealType="점심"
+            hasRecord={true}
+            recordData={{
+              image: 'https://example.com/burger.jpg',
+              kcal: 500,
+              name: '햄버거',
+              time: '오후 12:34',
+              nutrients: [
+                { label: '탄', value: 40 },
+                { label: '단', value: 20 },
+                { label: '지', value: 40 },
+                { label: '당', value: 30 },
+              ],
+              onDetail: () => { /* 상세 페이지 이동 등 */ }
+            }}
+          />
+          <MealSection mealType="저녁" hasRecord={false} />
+          <MealSection mealType="간식" hasRecord={false} />
+        </View>
       </ScrollView>
     </StyledView>
   );

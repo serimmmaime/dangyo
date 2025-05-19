@@ -1,7 +1,6 @@
 import {View, Text, Pressable} from 'react-native';
 import {styled} from 'nativewind';
-import {useState} from 'react';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {ReportStackParamList} from '@/navigation/types';
 
@@ -12,15 +11,16 @@ const StyledText = styled(Text);
 export default function ReportTab() {
   const navigation =
     useNavigation<NativeStackNavigationProp<ReportStackParamList>>();
-  const [activeTab, setActiveTab] = useState<'glucose' | 'diet'>('glucose');
+  const route = useRoute();
+
+  // 현재 라우트 이름에 따라 activeTab 결정
+  const activeTab = route.name === 'DietReportPage' ? 'diet' : 'glucose';
 
   const handleGlucoseReport = () => {
-    setActiveTab('glucose');
     navigation.navigate('GlucoseReportPage');
   };
 
   const handleDietReport = () => {
-    setActiveTab('diet');
     navigation.navigate('DietReportPage');
   };
 

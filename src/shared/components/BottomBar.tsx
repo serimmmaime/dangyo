@@ -92,7 +92,7 @@ export default function BottomBar({ state, navigation }: BottomBarProps) {
         onClose={() => setModalVisible(false)}
         onSelect={(type: string) => {
           setModalVisible(false);
-          navigation.navigate('RegisterScreen', { type });
+          navigation.navigate('식단등록', { screen: 'RegisterMain', params: { type } });
         }}
         onImageSelected={(uri: string) => {
           setSelectedImage(uri);
