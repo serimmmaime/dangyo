@@ -25,6 +25,10 @@ public class GatewayConfig {
 				.path("/api/v1/oauth2/code/**", "/oauth2/**","/login/oauth2/**", "/v3/api-docs/api/v1/authuser/**", "**/swagger-ui/**", "/webjars/**")
 				.uri("lb://AUTH-USER")
 			)
+			.route("dexcomlogin", r -> r
+				.path("/api/v1/glucose/auth", "/api/v1/glucose/code/**")
+				.uri("lb://GLUCOSE")
+			)
 				.route("auth_user", r -> r
 					.path("/api/v1/authuser/**")
 					.filters(f -> f.filter(jwtFilter))
