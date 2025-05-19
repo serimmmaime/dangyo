@@ -170,13 +170,12 @@ public class CGMController {
 		return ResponseEntity.ok(result);
 	}
 
-	/// /////////////////////////
 	@Operation(summary = "기간별 혈당 데이터 조회", description = "지정한 기간 동안의 혈당 데이터를 조회")
 	@ApiResponses({
 			@ApiResponse(responseCode = "200", description = "데이터 조회 성공"),
 			@ApiResponse(responseCode = "400", description = "기간 파라미터 누락 또는 형식 오류")
 	})
-	@GetMapping("/my/{dexcomId}")
+	@GetMapping("/my")
 	public ResponseEntity<List<GlucoseDto>> getMyEgvs(
 		@RequestHeader("X-User-Id") int userId,
 		@RequestParam String startDate,
