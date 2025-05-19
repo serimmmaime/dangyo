@@ -7,7 +7,9 @@ import type { RegisterStackParamList } from './types';
 export default function FoodAnalyzeLoadingPage() {
   const navigation = useNavigation<StackNavigationProp<RegisterStackParamList>>();
   const route = useRoute<any>();
-  const imageUri = route.params?.imageUri;
+  const imageUri: string[] = Array.isArray(route.params?.imageUri)
+    ? route.params.imageUri
+    : [route.params?.imageUri];
 
   useEffect(() => {
     // 실제로는 API 요청 후 결과를 받아야 함

@@ -1,7 +1,7 @@
 export type RegisterStackParamList = {
-  RegisterMain: { selectedImage?: string };
+  RegisterMain: { selectedImage?: string | string[] };
   GalleryPage: undefined;
-  FoodAnalyzeLoadingPage: { imageUri: string };
-  FoodAnalyzeResultPage: { imageUri: string; result: any };
+  FoodAnalyzeLoadingPage: { imageUri: string | string[] };
+  FoodAnalyzeResultPage: { imageUri: string | string[]; result: any };
   RecordCompletePage: undefined;
 }; 
