@@ -1,14 +1,63 @@
 import {View, ScrollView, Text} from 'react-native';
 import {styled} from 'nativewind';
+import { useState } from 'react';
 import TopBar from '@/shared/components/topBar';
 import ReportTab from '@/features/glucoseReport/components/ReportTab';
 import MealSection from '../components/MealSection';
 import IntakeRatio from '../components/IntakeRatio';
 import GlucoseSpikeCard from '../components/GlucoseSpikeCard';
 import MealSummaryCard from '../components/MealSummaryCard';
+import GlucoseGraphSection from '../components/GlucoseGraphSection';
 const StyledView = styled(View);
 
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}.${month}.${day}`;
+};
+
 export default function DietReportPage() {
+  const [selectedDate, setSelectedDate] = useState(formatDate(new Date()));
+  const [isLoading, setIsLoading] = useState(false);
+  const [graphData, setGraphData] = useState([]);
+
+  const getNextDate = (dateStr: string) => {
+    const date = new Date(dateStr.replace(/\./g, '-'));
+    date.setDate(date.getDate() + 1);
+    return formatDate(date);
+  };
+
+  const getPrevDate = (dateStr: string) => {
+    const date = new Date(dateStr.replace(/\./g, '-'));
+    date.setDate(date.getDate() - 1);
+    return formatDate(date);
+  };
+
+  const handlePrevDate = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setSelectedDate(getPrevDate(selectedDate));
+      setIsLoading(false);
+    }, 1000);
+  };
+
+  const handleNextDate = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setSelectedDate(getNextDate(selectedDate));
+      setIsLoading(false);
+    }, 1000);
+  };
+
+  const handleDateSelect = (newDate: string) => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setSelectedDate(newDate);
+      setIsLoading(false);
+    }, 1000);
+  };
+
   return (
     <StyledView className="flex-1 bg-white">
       <TopBar title="리포트" />
@@ -21,6 +70,16 @@ export default function DietReportPage() {
         }}
         showsVerticalScrollIndicator={false}>
         <ReportTab />
+        <View className="mt-8">
+          <GlucoseGraphSection
+            date={selectedDate}
+            onPrevDate={handlePrevDate}
+            onNextDate={handleNextDate}
+            onDateSelect={handleDateSelect}
+            isLoading={isLoading}
+            graphData={graphData}
+          />
+        </View>
         <View className="mt-8">
           <Text className="text-[20px] font-paperlogy-semibold mb-4">혈당 스파이크</Text>
           <GlucoseSpikeCard
