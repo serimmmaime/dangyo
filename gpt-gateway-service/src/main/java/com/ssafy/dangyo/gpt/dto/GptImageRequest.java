@@ -1,4 +1,4 @@
-package com.dangyo.gpt.dto;
+package com.ssafy.dangyo.gpt.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

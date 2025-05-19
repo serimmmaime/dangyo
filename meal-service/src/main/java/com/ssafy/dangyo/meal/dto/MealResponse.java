@@ -1,22 +1,22 @@
 package com.ssafy.dangyo.meal.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.*;
 
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class MealResponse {
 
-    private int mealId;
-    private int userId;
+    private Integer mealId;
+    private Integer userId;
     private String mealTime;
-    private int mealIndex;
+    private Integer mealIndex;
     private String createdAt;
     private String memo;
     private List<MealFoodDto> foods;
@@ -26,13 +26,13 @@ public class MealResponse {
     @Data
     public static class MealFoodDto {
         private String name;
-        private float amount;
-        private float netCarbs;
-        private float dietaryFiber;
-        private float sugar;
-        private float protein;
-        private float fat;
-        private float calories;
-        private int foodId;
+        private Float amount;
+        private Float netCarbs;
+        private Float dietaryFiber;
+        private Float sugar;
+        private Float protein;
+        private Float fat;
+        private Float calories;
+        private Integer foodId;
     }
 }

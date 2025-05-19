@@ -1,8 +1,8 @@
-package com.dangyo.gpt.controller;
+package com.ssafy.dangyo.gpt.controller;
 
-import com.dangyo.gpt.dto.GptDailyReportRequest;
-import com.dangyo.gpt.dto.GptNutritionRequest;
-import com.dangyo.gpt.service.GptService;
+import com.ssafy.dangyo.gpt.dto.DailySummaryRequest;
+import com.ssafy.dangyo.gpt.dto.GptNutritionRequest;
+import com.ssafy.dangyo.gpt.service.GptService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -55,10 +55,6 @@ public class GptController {
         return ResponseEntity.ok(resultMap);
     }
 
-    @PostMapping("/daily")
-    public String getDailyFeedback(@RequestBody GptDailyReportRequest request) {
-        return gptService.generateDailyFeedback(request);
-    }
 }
 
 

@@ -23,30 +23,31 @@ public class GatewayConfig {
 		return builder.routes()
 			.route("login", r -> r
 				.path("/api/v1/oauth2/code/**", "/oauth2/**","/login/oauth2/**", "/v3/api-docs/api/v1/authuser/**", "**/swagger-ui/**", "/webjars/**")
-				.uri(baseurl + ":8081")
+				.uri("lb://AUTH-USER")
 			)
 			.route("auth_user", r -> r
 				.path("/api/v1/authuser/**")
 				.filters(f -> f.filter(jwtFilter))
-				.uri(baseurl + ":8081")
+				.uri("lb://AUTH-USER")
 			)
 			.route("mobile_bff", r -> r
-				.path("api/v1/foods/**", "/api/v1/meals/**", "/api/v1/reports/**", "api/v1/glucose/**", "api/v1/challenge/**", "/api/v1/notification/**", "/api/v1/bfftest/**")
+				.path("api/v1/foods/**", "/api/v1/meals/**", "/api/v1/reports/**", "api/v1/challenge/**", "/api/v1/notification/**", "/api/v1/bfftest/**")
 				.filters(f -> f.filter(jwtFilter))
-				.uri(baseurl + ":8080")
+				.uri("lb://BFF")
 			)
-			.route("notification-swagger", r -> r
-				.path("/v3/api-docs/api/v1/notification/**")
-				.uri(baseurl + ":8080")
+			.route("glucose", r -> r
+				.path("api/v1/glucose/**")
+				.filters(f -> f.filter(jwtFilter))
+				.uri("lb://GLUCOSE")
 			)
 			.route("test", r -> r
 				.path("/test/**")
 				.filters(f -> f.filter(jwtFilter))
-				.uri(baseurl + ":9999")
+				.uri("lb://TEST")
 			)
-			.route("test", r -> r
+			.route("test-doc", r -> r
 				.path("/v3/api-docs/test/**")
-				.uri(baseurl + ":9999")
+				.uri("lb://TEST")
 			)
 			.build();
 	}

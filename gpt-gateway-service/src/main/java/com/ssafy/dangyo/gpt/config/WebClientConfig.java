@@ -1,4 +1,4 @@
-package com.dangyo.gpt.config;
+package com.ssafy.dangyo.gpt.config;
 
 
 import org.springframework.beans.factory.annotation.Value;

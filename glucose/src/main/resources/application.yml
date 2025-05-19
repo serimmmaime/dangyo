@@ -15,7 +15,7 @@ spring:
     name: glucose
 
   datasource:
-    url: jdbc:mysql://localhost:${GLUCOSE_MYSQL_PORT}/${GLUCOSE_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
+    url: jdbc:mysql://${MYSQL_HOST}:${GLUCOSE_MYSQL_PORT}/${GLUCOSE_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
     username: root
     password: ${MYSQL_ROOT_PASSWORD}
     hikari:
@@ -23,11 +23,11 @@ spring:
       connection-timeout: 30000
       initialization-fail-timeout: -1
 
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:schema.sql
-      data-locations: classpath:data.sql
+#  sql:
+#    init:
+#      mode: always
+#      schema-locations: classpath:schema.sql
+#      data-locations: classpath:data.sql
 
   jpa:
     hibernate:

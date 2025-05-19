@@ -14,6 +14,7 @@ import com.ssafy.dangyo.meal.repository.MealImageRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -30,15 +31,15 @@ public class MealService {
     private final MealImageRepository mealImageRepository;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public void registerMeal(MealRegisterRequest dto) {
+    @Transactional
+    public MealResponse registerMeal(int userId, MealRegisterRequest dto) {
         String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 
         try {
             String mealItemsJson = objectMapper.writeValueAsString(dto.getFoods());
 
-            // 1. 식단 저장
             Meal meal = Meal.builder()
-                    .userId(dto.getUserId())
+                    .userId(userId) // dto.getUserId() 제거
                     .mealTime(dto.getMealTime())
                     .mealIndex(dto.getMealIndex())
                     .memo(dto.getMemo())
@@ -49,9 +50,6 @@ public class MealService {
             Meal savedMeal = mealRepository.save(meal);
             log.info("meal 저장 완료: id = {}", savedMeal.getMealId());
 
-
-
-            // 2. base64 이미지 저장
             if (dto.getBase64Images() != null && !dto.getBase64Images().isEmpty()) {
                 List<MealImage> base64Images = dto.getBase64Images().stream()
                         .map(base64 -> MealImage.builder()
@@ -60,7 +58,7 @@ public class MealService {
                                 .build())
                         .toList();
                 mealImageRepository.saveAll(base64Images);
-                log.info("base64 image 수: {}", dto.getBase64Images() == null ? "null" : dto.getBase64Images().size());
+                log.info("base64 image 수: {}", base64Images.size());
             }
 
             if (dto.getImageUrls() != null && !dto.getImageUrls().isEmpty()) {
@@ -73,6 +71,7 @@ public class MealService {
                 mealImageRepository.saveAll(urlImages);
                 log.info("url image 수: {}", urlImages.size());
             }
+            return convertToResponse(savedMeal);
 
         } catch (JsonProcessingException e) {
             throw new RuntimeException("식단 JSON 변환 오류", e);
@@ -80,21 +79,20 @@ public class MealService {
     }
 
 
-    public void updateMeal(int mealId, MealUpdateRequest dto) {
+    public void updateMeal(int userId, int mealId, MealUpdateRequest dto) {
         Meal meal = mealRepository.findById(mealId)
                 .orElseThrow(() -> new IllegalArgumentException("식단 없음: " + mealId));
 
         try {
             String mealItemsJson = objectMapper.writeValueAsString(dto.getFoods());
 
-            meal.setUserId(dto.getUserId());
+            meal.setUserId(userId); // dto.getUserId() 제거
             meal.setMealTime(dto.getMealTime());
             meal.setMealIndex(dto.getMealIndex());
             meal.setMemo(dto.getMemo());
             meal.setMealItems(mealItemsJson);
 
             mealRepository.save(meal);
-
         } catch (JsonProcessingException e) {
             throw new RuntimeException("식단 JSON 변환 오류", e);
         }
@@ -160,36 +158,6 @@ public class MealService {
         return dto;
     }
 
-    public DailyReportRequest getDailyReport(int userId, String date) {
-        List<Meal> meals = mealRepository.findAllByUserIdAndDate(userId, date);
-
-        float totalCarbs = 0f, totalProtein = 0f, totalFat = 0f, totalSugar = 0f;
-
-        for (Meal meal : meals) {
-            try {
-                List<Map<String, Object>> items = objectMapper.readValue(
-                        meal.getMealItems(), new TypeReference<>() {}
-                );
-
-                for (Map<String, Object> item : items) {
-                    totalCarbs += ((Number)item.getOrDefault("carbs", 0)).floatValue();
-                    totalProtein += ((Number)item.getOrDefault("protein", 0)).floatValue();
-                    totalFat += ((Number)item.getOrDefault("fat", 0)).floatValue();
-                    totalSugar += ((Number)item.getOrDefault("sugar", 0)).floatValue();
-                }
-            } catch (Exception e) {
-                throw new RuntimeException("식단 JSON 파싱 실패: " + e.getMessage());
-            }
-        }
-
-        DailyReportRequest dto = new DailyReportRequest();
-        dto.setCarbs(totalCarbs);
-        dto.setProtein(totalProtein);
-        dto.setFat(totalFat);
-        dto.setSugar(totalSugar);
-        dto.setDate(date);
-        return dto;
-    }
 
     public List<MealResponse> getMealsByIndex(Integer userId, String datePrefix, Integer mealIndex) {
         List<Meal> meals = mealRepository.findMealsByIndexAndDate(userId, datePrefix, mealIndex);

@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 public class MealGoalUpdateRequest {
 
-    @Schema(description = "수정할 칼로리", example = "1900")
+    @Schema(description = "수정할 칼로리", example = "1900", nullable = true)
     private Float goalCalories;
 
     @Schema(description = "수정할 탄수화물", example = "237.5")
