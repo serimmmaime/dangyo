@@ -109,7 +109,7 @@ export default function DietReportPage() {
             mealType="점심"
             hasRecord={true}
             recordData={{
-              image: 'https://example.com/burger.jpg',
+              image: 'https://assets.epicurious.com/photos/57c5c6d9cf9e9ad43de2d96e/16:9/w_1280,c_limit/the-ultimate-hamburger.jpg',
               kcal: 500,
               name: '햄버거',
               time: '오후 12:34',
