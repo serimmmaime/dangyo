@@ -27,7 +27,19 @@ CREATE TABLE IF NOT EXISTS `glucose` (
     `created_at`                TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
     `updated_at`                TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     `deleted_at`                TIMESTAMP       NULL
-    );
+);
+
+CREATE TABLE IF NOT EXISTS `meal_time` (
+    `meal_time_id`              INT         AUTO_INCREMENT PRIMARY KEY,
+    `dexcom_id`                 INT         NOT NULL,
+    `meal_type`                 VARCHAR(20) NOT NULL,
+    `start_time`                DATETIME    NOT NULL,
+    `spike_value`               INT         NOT NULL,
+    `created_at`                DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at`                DATETIME    DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+    `deleted_at`                DATETIME    DEFAULT NULL
+);
+
 
 CREATE TABLE  IF NOT EXISTS `glucose_spike` (
 	`glucose_spike_id`	INT 	        NOT NULL AUTO_INCREMENT PRIMARY KEY,
