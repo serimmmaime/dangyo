@@ -76,7 +76,7 @@ public class CGMController {
 	@GetMapping("/code")
 	public ResponseEntity<String> handleOAuthCallback(
 		@RequestParam Map<String, String> params,
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = cgmService.exchangeCodeToToken(params, userId);
 		return ResponseEntity.ok(result);
 	}
@@ -88,7 +88,7 @@ public class CGMController {
 	})
 	@PostMapping("/token/refresh")
 	public ResponseEntity<String> refreshToken(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = cgmService.refreshAccessToken(userId);
 		return ResponseEntity.ok(result);
 	}
@@ -100,7 +100,7 @@ public class CGMController {
 	})
 	@PutMapping("/device")
 	public ResponseEntity<String> updateDeviceInfo(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = cgmService.updateDeviceInfo(userId);
 		return ResponseEntity.ok(result);
 	}
@@ -112,7 +112,7 @@ public class CGMController {
 	})
 	@GetMapping("/info")
 	public ResponseEntity<CGMDto> getInfo(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		return cgmService.getDexcomInfo(userId);
 	}
 
@@ -123,7 +123,7 @@ public class CGMController {
 	})
 	@PatchMapping("/range")
 	public ResponseEntity<String> updateGlucoseRange(
-		@RequestHeader("userId") int userId,
+		@RequestHeader("X-User-Id") int userId,
 		@RequestParam(required = false) Integer min,
 		@RequestParam(required = false) Integer max) {
 		String result = cgmService.updateMinMaxGlucose(userId, min, max);
@@ -137,7 +137,7 @@ public class CGMController {
 	})
 	@GetMapping("/cgmId")
 	public int getMyDexcomId(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 
 		return cgmService.getDexcomId(userId);
 	}
@@ -151,7 +151,7 @@ public class CGMController {
 	})
 	@PostMapping("/glucose")
 	public ResponseEntity<String> saveEgvs(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = glucoseService.saveEgvs(userId);
 		return ResponseEntity.ok(result);
 	}
@@ -163,13 +163,14 @@ public class CGMController {
 	})
 	@PostMapping("/period")
 	public ResponseEntity<String> saveEgvsWithPeriod(
-		@RequestHeader("userId") int userId,
+		@RequestHeader("X-User-Id") int userId,
 		@RequestParam String startDate,
 		@RequestParam String endDate) {
 		String result = glucoseService.saveEgvsWithPeriod(userId, startDate, endDate);
 		return ResponseEntity.ok(result);
 	}
 
+	/// /////////////////////////
 	@Operation(summary = "기간별 혈당 데이터 조회", description = "지정한 기간 동안의 혈당 데이터를 조회")
 	@ApiResponses({
 			@ApiResponse(responseCode = "200", description = "데이터 조회 성공"),
@@ -177,10 +178,10 @@ public class CGMController {
 	})
 	@GetMapping("/my/{dexcomId}")
 	public ResponseEntity<List<GlucoseDto>> getMyEgvs(
-		@PathVariable int dexcomId,
+		@RequestHeader("X-User-Id") int userId,
 		@RequestParam String startDate,
 		@RequestParam String endDate) {
-		List<GlucoseDto> result = glucoseService.getMyEgvs(dexcomId, startDate, endDate);
+		List<GlucoseDto> result = glucoseService.getMyEgvs(userId, startDate, endDate);
 		return ResponseEntity.ok(result);
 	}
 
@@ -189,10 +190,10 @@ public class CGMController {
 			@ApiResponse(responseCode = "200", description = "전체 데이터 조회 성공"),
 			@ApiResponse(responseCode = "404", description = "데이터 없음")
 	})
-	@GetMapping("/all/{dexcomId}")
+	@GetMapping("/all")
 	public ResponseEntity<List<GlucoseDto>> getMyAllEgvs(
-		@PathVariable int dexcomId) {
-		List<GlucoseDto> result = glucoseService.getMyAllEgvs(dexcomId);
+		@RequestHeader("X-User-Id") int userId) {
+		List<GlucoseDto> result = glucoseService.getMyAllEgvs(userId);
 		return ResponseEntity.ok(result);
 	}
 
@@ -201,13 +202,12 @@ public class CGMController {
 			@ApiResponse(responseCode = "200", description = "스파이크 데이터 조회 성공"),
 			@ApiResponse(responseCode = "400", description = "기간 파라미터 누락")
 	})
-	@GetMapping("/spike/{dexcomId}")
-	public ResponseEntity<List<GlucoseDto>> getSpikeEgvs(
-		@PathVariable int dexcomId,
-		@RequestParam String startDate,
-		@RequestParam String endDate) {
-		List<GlucoseDto> result = glucoseService.getSpikeEgvs(dexcomId, startDate, endDate);
-		return ResponseEntity.ok(result);
+	@GetMapping("/spike")
+	public int getSpikeEgvs(
+		@RequestHeader("X-User-Id") int userId,
+		@RequestParam String startDate) {
+
+		return glucoseService.getSpikeEgvs(userId, startDate);
 	}
 
 	@Operation(summary = "혈당 구간별 통계", description = "혈당 값을 기준으로 LOW/NORMAL/HIGH 구간별 개수를 조회")
@@ -215,10 +215,10 @@ public class CGMController {
 			@ApiResponse(responseCode = "200", description = "통계 조회 성공"),
 			@ApiResponse(responseCode = "500", description = "서버 오류")
 	})
-	@GetMapping("/level/{dexcomId}")
+	@GetMapping("/level")
 	public ResponseEntity<Map<String, Long>> getGlucoseLevelCounts(
-		@PathVariable int dexcomId) {
-		Map<String, Long> result = glucoseService.getGlucoseLevelCounts(dexcomId);
+		@RequestHeader("X-User-Id") int userId) {
+		Map<String, Long> result = glucoseService.getGlucoseLevelCounts(userId);
 		return ResponseEntity.ok(result);
 	}
 }

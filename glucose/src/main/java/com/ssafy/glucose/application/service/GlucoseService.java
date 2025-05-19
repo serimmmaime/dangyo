@@ -243,7 +243,8 @@ public class GlucoseService {
 		return String.format("총 %d건의 혈당 데이터를 저장했습니다. (%s ~ %s)", allToSave.size(), startDate, endDate);
 	}
 
-	public List<GlucoseDto> getMyEgvs(int dexcomId, String startDate, String endDate) {
+	public List<GlucoseDto> getMyEgvs(int userId, String startDate, String endDate) {
+		int dexcomId = cgmService.getDexcomId(userId);
 		if (startDate == null || endDate == null) {
 			log.error("getMyEgvs: 기간 파라미터 누락");
 			throw new BusinessException(GlobalErrorCodes.DEXCOM205_INVALID_PERIOD);
@@ -267,7 +268,8 @@ public class GlucoseService {
 		}
 	}
 
-	public List<GlucoseDto> getMyAllEgvs(int dexcomId) {
+	public List<GlucoseDto> getMyAllEgvs(int userId) {
+		int dexcomId = cgmService.getDexcomId(userId);
 		log.info("getMyAllEgvs: dexcomId={}", dexcomId);
 		try {
 			List<Glucose> entities = glucoseRepository.findByCgm_DexcomId(dexcomId);
@@ -280,44 +282,42 @@ public class GlucoseService {
 		}
 	}
 
-	public List<GlucoseDto> getSpikeEgvs(int dexcomId, String startDate, String endDate) {
-		if (startDate == null || endDate == null) {
+	public int getSpikeEgvs(int userId, String startDate) {
+		int dexcomId = cgmService.getDexcomId(userId);
+		if (startDate == null) {
 			log.error("getMyEgvs: 기간 파라미터 누락");
 			throw new BusinessException(GlobalErrorCodes.DEXCOM205_INVALID_PERIOD);
 		}
 
-		log.info("getMyEgvs: dexcomId={}, startDate={}, endDate={}", dexcomId, startDate, endDate);
+		log.info("getMyEgvs: dexcomId={}, startDate={}, endDate={}", dexcomId, startDate);
 
 		DateTimeFormatter formatter = DateTimeFormatter.ISO_DATE_TIME;
-		LocalDateTime start = LocalDateTime.parse(startDate, formatter);
-		LocalDateTime end = LocalDateTime.parse(endDate, formatter);
+		LocalDateTime start = LocalDateTime.parse(startDate, formatter).minusMinutes(30);
+		LocalDateTime end = LocalDateTime.parse(startDate, formatter).plusHours(2);
 
 		try {
 			List<Glucose> entities = glucoseRepository
 				.findByCgm_DexcomIdAndRecordedAtBetween(dexcomId, start, end);
-			List<Glucose> spikes = new ArrayList<>();
+			int minValue = entities.stream()
+				.mapToInt(Glucose::getValue)
+				.min()
+				.orElse(Integer.MAX_VALUE);
 
-			for(int i = 0 ; i < entities.size() - 3 ; i++) {
-				Glucose head = entities.get(i);
-				Glucose tail = entities.get(i + 3);
+			int maxValue = entities.stream()
+				.mapToInt(Glucose::getValue)
+				.max()
+				.orElse(Integer.MIN_VALUE);
 
-				int delta = head.getValue() - tail.getValue();
-
-				if(delta >= 30) {
-					spikes.add(tail);
-				}
-			}
-
-			return spikes.stream()
-				.map(GlucoseConverter::EntityToDto)
-				.toList();
+			return maxValue - minValue;
 		} catch (Exception e) {
 			log.error("getMyAllEgvs: DB 조회 실패 (dexcomId={})", dexcomId, e);
 			throw new BusinessException(GlobalErrorCodes.INTERNAL_SERVER_ERROR);
 		}
 	}
 
-	public Map<String, Long> getGlucoseLevelCounts(int dexcomId) {
+	public Map<String, Long> getGlucoseLevelCounts(int userId) {
+		int dexcomId = cgmService.getDexcomId(userId);
+
 		log.info("getGlucoseLevelCounts: dexcomId={}", dexcomId);
 		try {
 			List<Glucose> list = glucoseRepository.findByCgm_DexcomId(dexcomId);
