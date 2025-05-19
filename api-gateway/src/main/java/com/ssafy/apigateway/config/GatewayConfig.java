@@ -25,19 +25,23 @@ public class GatewayConfig {
 				.path("/api/v1/oauth2/code/**", "/oauth2/**","/login/oauth2/**", "/v3/api-docs/api/v1/authuser/**", "**/swagger-ui/**", "/webjars/**")
 				.uri("lb://AUTH-USER")
 			)
-			.route("auth_user", r -> r
-				.path("/api/v1/authuser/**")
-				.filters(f -> f.filter(jwtFilter))
-				.uri("lb://AUTH-USER")
+			.route("dexcomlogin", r -> r
+				.path("/api/v1/glucose/auth", "/api/v1/glucose/code/**")
+				.uri("lb://GLUCOSE")
 			)
-			.route("mobile_bff", r -> r
-				.path("api/v1/foods/**", "/api/v1/meals/**", "/api/v1/reports/**", "api/v1/challenge/**", "/api/v1/notification/**", "/api/v1/bfftest/**")
-				.filters(f -> f.filter(jwtFilter))
-				.uri("lb://BFF")
-			)
-			.route("glucose", r -> r
-				.path("api/v1/glucose/**")
-				.filters(f -> f.filter(jwtFilter))
+				.route("auth_user", r -> r
+					.path("/api/v1/authuser/**")
+					.filters(f -> f.filter(jwtFilter))
+					.uri("lb://AUTH-USER")
+				)
+				.route("mobile_bff", r -> r
+					.path("/api/v1/foods/**", "/api/v1/meals/**", "/api/v1/reports/**", "api/v1/challenge/**", "/api/v1/notification/**", "/api/v1/bfftest/**")
+					.filters(f -> f.filter(jwtFilter))
+					.uri("lb://BFF")
+				)
+				.route("glucose", r -> r
+					.path("/api/v1/glucose/**")
+					.filters(f -> f.filter(jwtFilter))
 				.uri("lb://GLUCOSE")
 			)
 			.route("test", r -> r

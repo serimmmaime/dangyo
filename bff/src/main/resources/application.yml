@@ -6,7 +6,7 @@ spring:
     name: bff
 
 services:
-  user: ${BASE_URL}:8081
+  user: ${BASE_URL}:8091
   glucose: ${BASE_URL}:8082
   food: ${BASE_URL}:8083
   meal: ${BASE_URL}:8084

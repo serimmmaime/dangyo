@@ -39,16 +39,28 @@
 
     document.getElementById('btn-protected').addEventListener('click', async () => {
       const token = document.getElementById('jwt-token').value;
-      const respEl = document.getElementById('protected-resp');
-      try {
-        const res = await fetch('/users/profile', {
-          headers: { 'Authorization': 'Bearer ' + token }
-        });
-        const json = await res.json();
-        respEl.textContent = `Status ${res.status}: ${JSON.stringify(json)}`;
-      } catch (err) {
-        respEl.textContent = `Error: ${err}`;
-      }
+      fetch('http://localhost:8000/api/v1/authuser/info', {
+        method: 'GET',
+        // mode: 'cors',
+        credentials: 'omit',
+        headers: {
+          'Authorization': 'Bearer ' + token
+        }
+      })
+              .then(async res => {
+                if (!res.ok) {
+                  const text = await res.text();
+                  throw new Error(`Status ${res.status}: ${text}`);
+                }
+                return res.json();
+              })
+              .then(data => {
+                console.log('User Info:', data);
+                // 화면에 뿌리거나 다음 로직 처리
+              })
+              .catch(err => {
+                console.error('Fetch Error:', err);
+              });
     });
 
     document.getElementById('btn-oauth').addEventListener('click', () => {
