@@ -24,7 +24,7 @@ public class JwtUtil {
 			.claim("socialType", socialType)
 			.claim("userId", String.valueOf(userId))
 			.setIssuedAt(new Date())
-			.setExpiration(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)))
+			.setExpiration(Date.from(Instant.now().plus(12, ChronoUnit.HOURS)))
 			.signWith(Keys.hmacShaKeyFor(secret.getBytes()), SignatureAlgorithm.HS256)
 			.compact();
 	}

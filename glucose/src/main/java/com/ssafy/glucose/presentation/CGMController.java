@@ -75,9 +75,8 @@ public class CGMController {
 	})
 	@GetMapping("/code")
 	public ResponseEntity<String> handleOAuthCallback(
-		@RequestParam Map<String, String> params,
-		@RequestHeader("userId") int userId) {
-		String result = cgmService.exchangeCodeToToken(params, userId);
+		@RequestParam Map<String, String> params ){
+		String result = cgmService.exchangeCodeToToken(params, 1);
 		return ResponseEntity.ok(result);
 	}
 
@@ -88,7 +87,7 @@ public class CGMController {
 	})
 	@PostMapping("/token/refresh")
 	public ResponseEntity<String> refreshToken(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = cgmService.refreshAccessToken(userId);
 		return ResponseEntity.ok(result);
 	}
@@ -100,7 +99,7 @@ public class CGMController {
 	})
 	@PutMapping("/device")
 	public ResponseEntity<String> updateDeviceInfo(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = cgmService.updateDeviceInfo(userId);
 		return ResponseEntity.ok(result);
 	}
@@ -112,7 +111,7 @@ public class CGMController {
 	})
 	@GetMapping("/info")
 	public ResponseEntity<CGMDto> getInfo(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		return cgmService.getDexcomInfo(userId);
 	}
 
@@ -123,7 +122,7 @@ public class CGMController {
 	})
 	@PatchMapping("/range")
 	public ResponseEntity<String> updateGlucoseRange(
-		@RequestHeader("userId") int userId,
+		@RequestHeader("X-User-Id") int userId,
 		@RequestParam(required = false) Integer min,
 		@RequestParam(required = false) Integer max) {
 		String result = cgmService.updateMinMaxGlucose(userId, min, max);
@@ -137,7 +136,7 @@ public class CGMController {
 	})
 	@GetMapping("/cgmId")
 	public int getMyDexcomId(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 
 		return cgmService.getDexcomId(userId);
 	}
@@ -151,7 +150,7 @@ public class CGMController {
 	})
 	@PostMapping("/glucose")
 	public ResponseEntity<String> saveEgvs(
-		@RequestHeader("userId") int userId) {
+		@RequestHeader("X-User-Id") int userId) {
 		String result = glucoseService.saveEgvs(userId);
 		return ResponseEntity.ok(result);
 	}
@@ -163,7 +162,7 @@ public class CGMController {
 	})
 	@PostMapping("/period")
 	public ResponseEntity<String> saveEgvsWithPeriod(
-		@RequestHeader("userId") int userId,
+		@RequestHeader("X-User-Id") int userId,
 		@RequestParam String startDate,
 		@RequestParam String endDate) {
 		String result = glucoseService.saveEgvsWithPeriod(userId, startDate, endDate);
