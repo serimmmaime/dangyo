@@ -21,6 +21,7 @@ export default function ReportTab() {
 
   const handleDietReport = () => {
     setActiveTab('diet');
+    navigation.navigate('DietReportPage');
   };
 
   return (
