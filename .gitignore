@@ -35,6 +35,7 @@ local.properties
 !debug.keystore
 .kotlin/
 link-assets-manifest.json
+android/app/src/main/assets/index.android.bundle
 
 # node.js
 #

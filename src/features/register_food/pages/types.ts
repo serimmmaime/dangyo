@@ -1,4 +1,7 @@
 export type RegisterStackParamList = {
-  RegisterMain: undefined;
-  GalleryPage: { onSelect: (uri: string) => void };
+  RegisterMain: { selectedImage?: string | string[] };
+  GalleryPage: undefined;
+  FoodAnalyzeLoadingPage: { imageUri: string | string[] };
+  FoodAnalyzeResultPage: { imageUri: string | string[]; result: any };
+  RecordCompletePage: undefined;
 }; 

@@ -36,6 +36,7 @@ export default function FoodRegisterModal({
   const navigation = useNavigation<NavigationType>();
 
   const handleCamera = async () => {
+    console.log('[FoodRegisterModal] handleCamera 호출');
     try {
       const hasPermission = await requestCameraPermission();
       if (!hasPermission) {
@@ -49,8 +50,11 @@ export default function FoodRegisterModal({
       });
 
       if (result.assets && result.assets[0]?.uri) {
-        onImageSelected(result.assets[0].uri);
         onClose();
+        navigation.navigate('식단등록', {
+          screen: 'FoodAnalyzeLoadingPage',
+          params: { imageUri: result.assets[0].uri }
+        });
       }
     } catch (error) {
       console.error('Camera Error:', error);
@@ -58,6 +62,7 @@ export default function FoodRegisterModal({
   };
 
   const handleGallery = async () => {
+    console.log('[FoodRegisterModal] handleGallery 호출');
     try {
       const hasPermission = await requestGalleryPermission();
       if (!hasPermission) {
@@ -67,12 +72,7 @@ export default function FoodRegisterModal({
 
       onClose();
       navigation.navigate('식단등록', {
-        screen: 'GalleryPage',
-        params: {
-          onSelect: (uri: string) => {
-            onImageSelected(uri);
-          },
-        },
+        screen: 'GalleryPage'
       });
     } catch (error) {
       console.error('Gallery Error:', error);
@@ -82,7 +82,7 @@ export default function FoodRegisterModal({
   return (
     <CommonModal visible={visible} onClose={onClose}>
       <View className="w-full items-center">
-        <Text className="text-lg font-paperlogy-semibold text-center mb-4">
+        <Text className="text-lg font-pretendard font-bold text-center mb-4">
           식단 기록 방식 선택
         </Text>
         <ModalButton
