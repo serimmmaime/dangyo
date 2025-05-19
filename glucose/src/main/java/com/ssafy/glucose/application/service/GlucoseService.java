@@ -1,10 +1,12 @@
 package com.ssafy.glucose.application.service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -25,8 +27,10 @@ import com.ssafy.glucose.config.DexcomConfig;
 import com.ssafy.glucose.domain.entity.CGM;
 import com.ssafy.glucose.domain.entity.Glucose;
 import com.ssafy.glucose.domain.entity.GlucoseLevel;
+import com.ssafy.glucose.domain.entity.MealTime;
 import com.ssafy.glucose.domain.repository.CGMRepository;
 import com.ssafy.glucose.domain.repository.GlucoseRepository;
+import com.ssafy.glucose.domain.repository.MealTimeRepository;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +43,7 @@ public class GlucoseService {
 
 	private final DexcomConfig dexcomConfig;
 	private final GlucoseRepository glucoseRepository;
+	private final MealTimeRepository mealTimeRepository;
 	private final CGMService cgmService;
 	private final CGMRepository cgmRepository;
 
@@ -243,7 +248,8 @@ public class GlucoseService {
 		return String.format("총 %d건의 혈당 데이터를 저장했습니다. (%s ~ %s)", allToSave.size(), startDate, endDate);
 	}
 
-	public List<GlucoseDto> getMyEgvs(int dexcomId, String startDate, String endDate) {
+	public List<GlucoseDto> getMyEgvs(int userId, String startDate, String endDate) {
+		int dexcomId = cgmService.getDexcomId(userId);
 		if (startDate == null || endDate == null) {
 			log.error("getMyEgvs: 기간 파라미터 누락");
 			throw new BusinessException(GlobalErrorCodes.DEXCOM205_INVALID_PERIOD);
@@ -267,7 +273,8 @@ public class GlucoseService {
 		}
 	}
 
-	public List<GlucoseDto> getMyAllEgvs(int dexcomId) {
+	public List<GlucoseDto> getMyAllEgvs(int userId) {
+		int dexcomId = cgmService.getDexcomId(userId);
 		log.info("getMyAllEgvs: dexcomId={}", dexcomId);
 		try {
 			List<Glucose> entities = glucoseRepository.findByCgm_DexcomId(dexcomId);
@@ -280,44 +287,91 @@ public class GlucoseService {
 		}
 	}
 
-	public List<GlucoseDto> getSpikeEgvs(int dexcomId, String startDate, String endDate) {
-		if (startDate == null || endDate == null) {
+	public void getSpikeEgvs(int userId, String startDate) {
+		int dexcomId = cgmService.getDexcomId(userId);
+		if (startDate == null) {
 			log.error("getMyEgvs: 기간 파라미터 누락");
 			throw new BusinessException(GlobalErrorCodes.DEXCOM205_INVALID_PERIOD);
 		}
 
-		log.info("getMyEgvs: dexcomId={}, startDate={}, endDate={}", dexcomId, startDate, endDate);
+		log.info("getSpikeEgvs: dexcomId={}, startDate={}", dexcomId, startDate);
 
 		DateTimeFormatter formatter = DateTimeFormatter.ISO_DATE_TIME;
-		LocalDateTime start = LocalDateTime.parse(startDate, formatter);
-		LocalDateTime end = LocalDateTime.parse(endDate, formatter);
+		LocalDateTime start = LocalDateTime.parse(startDate, formatter).minusMinutes(30);
+		LocalDateTime end = LocalDateTime.parse(startDate, formatter).plusHours(2);
 
 		try {
 			List<Glucose> entities = glucoseRepository
 				.findByCgm_DexcomIdAndRecordedAtBetween(dexcomId, start, end);
-			List<Glucose> spikes = new ArrayList<>();
+			int minValue = entities.stream()
+				.mapToInt(Glucose::getValue)
+				.min()
+				.orElse(Integer.MAX_VALUE);
 
-			for(int i = 0 ; i < entities.size() - 3 ; i++) {
-				Glucose head = entities.get(i);
-				Glucose tail = entities.get(i + 3);
+			int maxValue = entities.stream()
+				.mapToInt(Glucose::getValue)
+				.max()
+				.orElse(Integer.MIN_VALUE);
 
-				int delta = head.getValue() - tail.getValue();
+			int spike = maxValue - minValue;
 
-				if(delta >= 30) {
-					spikes.add(tail);
-				}
+			LocalDateTime todayStart = LocalDate.now().atStartOfDay();
+			LocalDateTime todayEnd = todayStart.plusDays(1);
+			MealTime existing = mealTimeRepository
+				.findTopByDexcomIdAndStartTimeBetweenOrderBySpikeValueDesc(dexcomId, todayStart, todayEnd)
+				.orElse(null);
+
+			if (existing == null) {
+				MealTime newRecord = MealTime.builder()
+					.dexcomId(dexcomId)
+					.mealType("식사") // 또는 외부에서 파라미터로 받는 타입
+					.startTime(LocalDateTime.parse(startDate, formatter))
+					.spikeValue(spike)
+					.build();
+				mealTimeRepository.save(newRecord);
+				log.info("새로운 MealTime 저장: spike = {}", spike);
+
+			} else if (existing.getSpikeValue() < spike) {
+				existing.setSpikeValue(spike);
+				existing.setStartTime(LocalDateTime.parse(startDate, formatter));
+				mealTimeRepository.save(existing);
+				log.info("MealTime 갱신됨: spike {} → {}", existing.getSpikeValue(), spike);
+			} else {
+				log.info("스파이크가 기존보다 작아 저장하지 않음 (기존={}, 새로={})", existing.getSpikeValue(), spike);
 			}
-
-			return spikes.stream()
-				.map(GlucoseConverter::EntityToDto)
-				.toList();
 		} catch (Exception e) {
 			log.error("getMyAllEgvs: DB 조회 실패 (dexcomId={})", dexcomId, e);
 			throw new BusinessException(GlobalErrorCodes.INTERNAL_SERVER_ERROR);
 		}
 	}
 
-	public Map<String, Long> getGlucoseLevelCounts(int dexcomId) {
+	public int getHighestSpike(int userId, String startDate) {
+		try {
+			int dexcomId = cgmService.getDexcomId(userId);
+
+			// 하루 기준 범위 구하기 (00:00 ~ 23:59)
+			LocalDate date = LocalDate.parse(startDate, DateTimeFormatter.ISO_DATE);
+			LocalDateTime startOfDay = date.atStartOfDay();
+			LocalDateTime endOfDay = startOfDay.plusDays(1);
+
+			Optional<MealTime> maxSpikeMeal = mealTimeRepository
+				.findTopByDexcomIdAndStartTimeBetweenOrderBySpikeValueDesc(dexcomId, startOfDay, endOfDay);
+
+			if (maxSpikeMeal.isPresent()) {
+				return maxSpikeMeal.get().getSpikeValue();
+			} else {
+				log.warn("getHighestSpike: 해당 날짜에 MealTime 데이터 없음 (userId={}, date={})", userId, startDate);
+				return 0; // 또는 예외 처리도 가능
+			}
+		} catch (Exception e) {
+			log.error("getHighestSpike: 오류 발생 (userId={}, date={})", userId, startDate, e);
+			throw new BusinessException(GlobalErrorCodes.INTERNAL_SERVER_ERROR);
+		}
+	}
+
+	public Map<String, Long> getGlucoseLevelCounts(int userId) {
+		int dexcomId = cgmService.getDexcomId(userId);
+
 		log.info("getGlucoseLevelCounts: dexcomId={}", dexcomId);
 		try {
 			List<Glucose> list = glucoseRepository.findByCgm_DexcomId(dexcomId);

@@ -75,8 +75,9 @@ public class CGMController {
 	})
 	@GetMapping("/code")
 	public ResponseEntity<String> handleOAuthCallback(
-		@RequestParam Map<String, String> params ){
-		String result = cgmService.exchangeCodeToToken(params, 1);
+		@RequestParam Map<String, String> params,
+		@RequestHeader("X-User-Id") int userId) {
+		String result = cgmService.exchangeCodeToToken(params, userId);
 		return ResponseEntity.ok(result);
 	}
 
@@ -174,12 +175,12 @@ public class CGMController {
 			@ApiResponse(responseCode = "200", description = "데이터 조회 성공"),
 			@ApiResponse(responseCode = "400", description = "기간 파라미터 누락 또는 형식 오류")
 	})
-	@GetMapping("/my/{dexcomId}")
+	@GetMapping("/my")
 	public ResponseEntity<List<GlucoseDto>> getMyEgvs(
-		@PathVariable int dexcomId,
+		@RequestHeader("X-User-Id") int userId,
 		@RequestParam String startDate,
 		@RequestParam String endDate) {
-		List<GlucoseDto> result = glucoseService.getMyEgvs(dexcomId, startDate, endDate);
+		List<GlucoseDto> result = glucoseService.getMyEgvs(userId, startDate, endDate);
 		return ResponseEntity.ok(result);
 	}
 
@@ -188,25 +189,39 @@ public class CGMController {
 			@ApiResponse(responseCode = "200", description = "전체 데이터 조회 성공"),
 			@ApiResponse(responseCode = "404", description = "데이터 없음")
 	})
-	@GetMapping("/all/{dexcomId}")
+	@GetMapping("/all")
 	public ResponseEntity<List<GlucoseDto>> getMyAllEgvs(
-		@PathVariable int dexcomId) {
-		List<GlucoseDto> result = glucoseService.getMyAllEgvs(dexcomId);
+		@RequestHeader("X-User-Id") int userId) {
+		List<GlucoseDto> result = glucoseService.getMyAllEgvs(userId);
 		return ResponseEntity.ok(result);
 	}
 
-	@Operation(summary = "혈당 스파이크 조회", description = "급격한 혈당 변화(스파이크)가 감지된 데이터를 조회")
+	@Operation(summary = "혈당 스파이크 저장", description = "입력된 식사 시간 기준으로 -30분 +2시간 범위 내에서 혈당의 최대-최소 차이를 계산하여 저장합니다.")
 	@ApiResponses({
-			@ApiResponse(responseCode = "200", description = "스파이크 데이터 조회 성공"),
-			@ApiResponse(responseCode = "400", description = "기간 파라미터 누락")
+		@ApiResponse(responseCode = "200", description = "스파이크 저장 완료"),
+		@ApiResponse(responseCode = "400", description = "잘못된 요청 (기간 파라미터 누락 등)"),
+		@ApiResponse(responseCode = "500", description = "서버 내부 오류")
 	})
-	@GetMapping("/spike/{dexcomId}")
-	public ResponseEntity<List<GlucoseDto>> getSpikeEgvs(
-		@PathVariable int dexcomId,
-		@RequestParam String startDate,
-		@RequestParam String endDate) {
-		List<GlucoseDto> result = glucoseService.getSpikeEgvs(dexcomId, startDate, endDate);
-		return ResponseEntity.ok(result);
+	@GetMapping("/spike")
+	public void getSpikeEgvs(
+		@RequestHeader("X-User-Id") int userId,
+		@RequestParam String startDate) {
+
+		glucoseService.getSpikeEgvs(userId, startDate);
+	}
+
+	@Operation(summary = "하루 중 최대 혈당 스파이크 조회", description = "특정 날짜에 저장된 식사 중 가장 큰 혈당 스파이크 값을 조회합니다.")
+	@ApiResponses({
+		@ApiResponse(responseCode = "200", description = "최대 스파이크 조회 성공"),
+		@ApiResponse(responseCode = "400", description = "잘못된 요청 (기간 파라미터 누락 등)"),
+		@ApiResponse(responseCode = "500", description = "서버 내부 오류")
+	})
+	@GetMapping("/highest/spike")
+	public int getHighestSpikeEgvs(
+		@RequestHeader("X-User-Id") int userId,
+		@RequestParam String startDate) {
+
+		return glucoseService.getHighestSpike(userId, startDate);
 	}
 
 	@Operation(summary = "혈당 구간별 통계", description = "혈당 값을 기준으로 LOW/NORMAL/HIGH 구간별 개수를 조회")
@@ -214,10 +229,10 @@ public class CGMController {
 			@ApiResponse(responseCode = "200", description = "통계 조회 성공"),
 			@ApiResponse(responseCode = "500", description = "서버 오류")
 	})
-	@GetMapping("/level/{dexcomId}")
+	@GetMapping("/level")
 	public ResponseEntity<Map<String, Long>> getGlucoseLevelCounts(
-		@PathVariable int dexcomId) {
-		Map<String, Long> result = glucoseService.getGlucoseLevelCounts(dexcomId);
+		@RequestHeader("X-User-Id") int userId) {
+		Map<String, Long> result = glucoseService.getGlucoseLevelCounts(userId);
 		return ResponseEntity.ok(result);
 	}
 }
