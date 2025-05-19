@@ -19,7 +19,7 @@ import com.ssafy.authuser.service.UserService;
 
 import lombok.RequiredArgsConstructor;
 
-@CrossOrigin(origins = "http://localhost:8000")
+// @CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/v1/authuser")
 @RequiredArgsConstructor
