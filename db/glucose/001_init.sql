@@ -18,13 +18,16 @@ CREATE TABLE IF NOT EXISTS `cgm` (
     );
 
 CREATE TABLE IF NOT EXISTS `glucose` (
-	`glucose_value_id`	INT         	NOT NULL AUTO_INCREMENT PRIMARY KEY,
-	`dexcom_id`     	INT         	NOT NULL,
-	`value`         	FLOAT	        NOT NULL,
-	`device_source` 	VARCHAR(100)	NULL,
-	`trend`         	VARCHAR(20)	    NULL,
-	`recorded_at`	    TIMESTAMP	    NOT NULL
-);
+    `glucose_value_id`	        BIGINT			NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `dexcom_id`			        BIGINT			NOT NULL,
+    `value`			    	    INT			    NULL,
+    `transmitter_generation`	VARCHAR(20) 	NULL,
+    `trend`				        VARCHAR(20)		NULL,
+    `recorded_at`		        TIMESTAMP		NOT NULL,
+    `created_at`                TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    `updated_at`                TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `deleted_at`                TIMESTAMP       NULL
+    );
 
 CREATE TABLE  IF NOT EXISTS `glucose_spike` (
 	`glucose_spike_id`	INT 	        NOT NULL AUTO_INCREMENT PRIMARY KEY,
