@@ -4,6 +4,8 @@ import TopBar from '@/shared/components/topBar';
 import ReportTab from '@/features/glucoseReport/components/ReportTab';
 import MealSection from '../components/MealSection';
 import IntakeRatio from '../components/IntakeRatio';
+import GlucoseSpikeCard from '../components/GlucoseSpikeCard';
+import MealSummaryCard from '../components/MealSummaryCard';
 const StyledView = styled(View);
 
 export default function DietReportPage() {
@@ -20,17 +22,28 @@ export default function DietReportPage() {
         showsVerticalScrollIndicator={false}>
         <ReportTab />
         <View className="mt-8">
-            <Text className="text-[20px] font-paperlogy-semibold mb-4">섭취 비율</Text>
-            <IntakeRatio
-              items={[
-                { label: '탄수화물', value: 180, goal: 200, percent: 90, color: 'bg-carbs', unit: 'g' },
-                { label: '단백질', value: 50, goal: 100, percent: 50, color: 'bg-protein', unit: 'g' },
-                { label: '지방', value: 90, goal: 75, percent: 120, color: 'bg-fat', unit: 'g' },
-                { label: '당류', value: 22, goal: 44, percent: 50, color: 'bg-sugar', unit: 'g' },
-                { label: '칼로리', value: 1800, goal: 2000, percent: 90, color: 'bg-calorie', unit: 'kcal' },
-              ]}
-            />
-          </View>
+          <Text className="text-[20px] font-paperlogy-semibold mb-4">혈당 스파이크</Text>
+          <GlucoseSpikeCard
+            mealType="점심"
+            time="오후 12:34"
+            menu="햄버거 외"
+            glucoseDiff={62}
+            sugar={20}
+            sugarPercent={133}
+          />
+        </View>
+        <View className="mt-8">
+          <Text className="text-[20px] font-paperlogy-semibold mb-4">섭취 비율</Text>
+          <IntakeRatio
+            items={[
+              { label: '탄수화물', value: 180, goal: 200, percent: 90, color: 'bg-carbs', unit: 'g' },
+              { label: '단백질', value: 50, goal: 100, percent: 50, color: 'bg-protein', unit: 'g' },
+              { label: '지방', value: 90, goal: 75, percent: 120, color: 'bg-fat', unit: 'g' },
+              { label: '당류', value: 22, goal: 44, percent: 50, color: 'bg-sugar', unit: 'g' },
+              { label: '칼로리', value: 1800, goal: 2000, percent: 90, color: 'bg-calorie', unit: 'kcal' },
+            ]}
+          />
+        </View>
         <View className="mt-8">
           <MealSection mealType="아침" hasRecord={false} />
           <MealSection
@@ -52,6 +65,13 @@ export default function DietReportPage() {
           />
           <MealSection mealType="저녁" hasRecord={false} />
           <MealSection mealType="간식" hasRecord={false} />
+        </View>
+        <View className="mt-8">
+          <Text className="text-[20px] font-paperlogy-semibold mb-4">식사 한줄평</Text>
+          <MealSummaryCard
+            title="단백질 부족"
+            description={"오늘은 탄수화물 섭취가 비교적 많은 날이네요.\n단백질 섭취를 조금 더 늘려보세요."}
+          />
         </View>
       </ScrollView>
     </StyledView>
