@@ -7,6 +7,7 @@ import RegisterPage from '@/features/register_food/pages/RegisterPage';
 import ChallengePage from '@/features/challenge/pages/ChallengePage';
 import MyPage from '@/features/my/pages/MyPage';
 import GlucoseReportPage from '@/features/glucoseReport/pages/GlucoseReportPage';
+import DietReportPage from '@/features/dietReport/pages/DietReportPage';
 
 const Tab = createBottomTabNavigator();
 const ReportStack = createStackNavigator();
@@ -21,7 +22,11 @@ function ReportStackPage() {
         name="GlucoseReportPage"
         component={GlucoseReportPage}
       />
-      <ReportStack.Screen name="TestPage" component={TestPage} />
+      <ReportStack.Screen
+        name="DietReportPage"
+        component={DietReportPage}
+      />
+      {/* <ReportStack.Screen name="TestPage" component={TestPage} /> */}
     </ReportStack.Navigator>
   );
 }
