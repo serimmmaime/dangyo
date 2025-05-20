@@ -1,12 +1,5 @@
 import api from './api';
 
-export const getAllGlucose = (userId: number) =>
-  api.get('/glucose/all', {
-    headers: {
-      'X-User-Id': userId,
-    },
-  });
-
 export const requestDexcomAuth = async () => {
   try {
     const response = await api.get('/glucose/auth');
