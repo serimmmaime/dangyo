@@ -6,20 +6,15 @@ spring:
     name: bff
 
 services:
-  user: ${BASE_URL}:8091
-  glucose: ${BASE_URL}:8082
-  food: ${BASE_URL}:8083
-  meal: ${BASE_URL}:8084
-  nutrition: ${BASE_URL}:8085
-  gpt: ${BASE_URL}:8086
-  report: ${BASE_URL}:8087
-  challenge: ${BASE_URL}:8088
-  notification: ${BASE_URL}:8089
-  test: ${BASE_URL}:9999
-
-
-jwt:
-  secret: ${JWT_SECRET_KEY}
+  user: ${USER_URL}
+  glucose: ${GLUCOSE_URL}
+  food: ${FOOD_URL}
+  meal: ${MEAL_URL}
+  nutrition: ${NUTRITION_URL}
+  gpt: ${GPT_URL}
+  report: ${REPORT_URL}
+  challenge: ${CHALLENGE_URL}
+  notification: ${NOTIFICATION_URL}
 
 external:
   gpt:
