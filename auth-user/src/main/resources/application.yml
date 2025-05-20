@@ -58,7 +58,7 @@ springdoc:
 
 openapi:
   service:
-    url: ${BASE_URL}:8000
+    url: ${USER_URL}
 
 aws:
   s3:

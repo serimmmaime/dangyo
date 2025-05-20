@@ -35,7 +35,7 @@ springdoc:
 
 openapi:
   service:
-    url: ${BASE_URL}:8000
+    url: ${BASE_URL}
 
 firebase:
   project-id: dangyo-96222

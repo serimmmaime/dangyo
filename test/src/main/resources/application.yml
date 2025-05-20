@@ -27,4 +27,4 @@ springdoc:
 
 openapi:
   service:
-    url: ${BASE_URL}:8000
+    url: ${BASE_URL}
