@@ -28,12 +28,12 @@ export default function RecordedMealCard({ image, kcal, name, time, nutrients, o
       <View className="flex-row items-center w-full px-6">
         <Image source={{ uri: image }} className="w-[58px] h-[58px] rounded-xl mr-4" />
         <View className="flex-1">
-          <View className="flex-row items-center">
+          <View className="flex-row items-center flex-nowrap w-full">
             <Text className="text-[20px] font-pretendard text-black">{kcal}kcal</Text>
             <Text className="mx-2 text-[20px] text-black">|</Text>
-            <Text className="text-[20px] font-pretendard text-black">{name}</Text>
-            <TouchableOpacity onPress={onDetail} activeOpacity={0.7} className="ml-8">
-              <Text className="text-[16px] font-pretendard text-black">자세히 보기 &gt;</Text>
+            <Text className="text-[20px] font-pretendard text-black flex-shrink max-w-[70px]" numberOfLines={1} ellipsizeMode="tail">{name}</Text>
+            <TouchableOpacity onPress={onDetail} activeOpacity={0.7} className="ml-auto">
+              <Text className="text-[16px] font-pretendard text-black">자세히 &gt;</Text>
             </TouchableOpacity>
           </View>
           <Text className="text-[15px] font-pretendard text-black mt-1">{time}</Text>

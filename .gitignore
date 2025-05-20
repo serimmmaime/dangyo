@@ -36,6 +36,7 @@ local.properties
 .kotlin/
 link-assets-manifest.json
 android/app/src/main/assets/index.android.bundle
+android/app/src/main/res/drawable*
 
 # node.js
 #
