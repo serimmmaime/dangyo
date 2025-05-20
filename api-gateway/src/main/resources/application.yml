@@ -64,3 +64,6 @@ springdoc:
     urls[2]:
       name: 알림 서비스
       url: /v3/api-docs/api/v1/notification
+    urls[3]:
+      name: 혈당 서비스
+      url: /v3/api-docs/api/v1/glucose
