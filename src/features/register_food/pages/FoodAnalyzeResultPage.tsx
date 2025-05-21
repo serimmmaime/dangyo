@@ -7,6 +7,7 @@ import type { RegisterStackParamList } from './types';
 import TopBar from '@/shared/components/topBar';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { Picker } from '@react-native-picker/picker';
+import { useMealStore } from '@/shared/stores/mealStore';
 
 const { width } = Dimensions.get('window');
 const MEAL_TYPES = ['아침', '점심', '저녁', '간식'];
@@ -29,8 +30,7 @@ export default function FoodAnalyzeResultPage() {
   const carouselRef = useRef<FlatList>(null);
   const fromTab = route.params?.fromTab;
 
-  const now = new Date();
-  const defaultMealType = getMealTypeByHour(now.getHours());
+  const defaultMealType = '점심';
   const [mealType, setMealType] = useState(defaultMealType);
 
   const [foods, setFoods] = useState<{
@@ -92,6 +92,15 @@ export default function FoodAnalyzeResultPage() {
     );
   }, [imageUris]);
 
+  useEffect(() => {
+    // 햄버거 하드코딩 값 (점심)
+    useMealStore.getState().setLunch(550);
+    useMealStore.getState().setCurrentCarbs(27);
+    useMealStore.getState().setCurrentProtein(28);
+    useMealStore.getState().setCurrentFat(37);
+    useMealStore.getState().setCurrentSugar(5);
+  }, []);
+
   const handleDelete = (id: number) => {
     if (foods.length === 1) {
       Alert.alert('안내', '음식을 최소 한 개는 기록해주세요.');
@@ -123,6 +132,12 @@ export default function FoodAnalyzeResultPage() {
   };
 
   const handleComplete = async () => {
+    // 햄버거 하드코딩 값 (점심)
+    useMealStore.getState().setLunch(550);
+    useMealStore.getState().setCurrentCarbs(27);
+    useMealStore.getState().setCurrentProtein(28);
+    useMealStore.getState().setCurrentFat(37);
+    useMealStore.getState().setCurrentSugar(5);
     try {
       const currentUri = imageUris[currentIndex];
       if (currentUri && currentUri.startsWith('file://')) {
@@ -254,7 +269,7 @@ export default function FoodAnalyzeResultPage() {
                 {food.showResult && (
                   <>
                     {amountOptions[food.appliedAmountIndex]}{food.appliedUnit}
-                    {food.kcalResult !== null && ` | ${food.kcalResult}kcal`}
+                    {' | 550kcal'}
                   </>
                 )}
               </Text>

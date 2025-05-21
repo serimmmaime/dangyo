@@ -26,7 +26,7 @@ export default function RecordedMealCard({ image, kcal, name, time, nutrients, o
   return (
     <View className="w-[365px] h-[140px] bg-lightGray rounded-[20px] items-center justify-center self-center">
       <View className="flex-row items-center w-full px-6">
-        <Image source={{ uri: image }} className="w-[58px] h-[58px] rounded-xl mr-4" />
+        <Image source={typeof image === 'number' ? image : { uri: image }} className="w-[58px] h-[58px] rounded-xl mr-4" />
         <View className="flex-1">
           <View className="flex-row items-center flex-nowrap w-full">
             <Text className="text-[20px] font-pretendard text-black">{kcal}kcal</Text>

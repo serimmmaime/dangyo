@@ -3,6 +3,7 @@ import { Calendar, LocaleConfig } from 'react-native-calendars';
 import { useState } from 'react';
 import { LineChart } from 'react-native-gifted-charts';
 import React from 'react';
+const hamburgerImage = require('@/shared/assets/images/hamburger.jpg');
 
 // 한글 달력 locale 설정
 LocaleConfig.locales['ko'] = {
@@ -108,15 +109,13 @@ export default function GlucoseGraphSection({
                 initialSpacing={30}
                 spacing={60}
                 scrollToEnd={false}
-                customDataPoint={(point: any) =>
-                  point.mealImage ? (
-                    <Image
-                      source={{ uri: point.mealImage }}
-                      style={{ width: 32, height: 32, borderRadius: 16, position: 'absolute', top: -40, left: -16, borderWidth: 2, borderColor: '#fff' }}
-                    />
-                  ) : null
-                }
+                customDataPoint={undefined}
             />
+            {date === '2025.05.22' && (
+              <View style={{ position: 'absolute', left: '50%', top: '50%', transform: [{ translateX: -40 }, { translateY: -40 }] }}>
+                <Image source={hamburgerImage} style={{ width: 80, height: 80, borderRadius: 40 }} />
+              </View>
+            )}
             </ScrollView>
           </View>
         )}
