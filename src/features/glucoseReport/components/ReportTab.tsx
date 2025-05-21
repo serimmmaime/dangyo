@@ -25,7 +25,7 @@ export default function ReportTab() {
   };
 
   return (
-    <StyledView className="items-center bg-white mt-0">
+    <StyledView className="items-center bg-white mt-4">
       <StyledView className="flex-row space-x-6">
         <StyledPressable
           onPress={handleGlucoseReport}
