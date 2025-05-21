@@ -8,6 +8,7 @@ import { LineChart } from 'react-native-gifted-charts';
 import { ReportStackParamList } from '@/navigation/types';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import React, { useState } from 'react';
+const hamburgerImage = require('@/shared/assets/images/hamburger.jpg');
 
 const StyledView = styled(View);
 
@@ -71,7 +72,7 @@ function BloodGlucoseSection({ meal }: { meal: MealDetailParams }) {
       <View className="items-center justify-center mt-2 mb-2 relative">
         <View className="bg-lightGray rounded-2xl w-[180px] h-[120px] items-center justify-center">
           <Image
-            source={{ uri: meal.mealImage }}
+            source={meal.date === '2025.05.22' && meal.type === '점심' ? hamburgerImage : meal.mealImage ? { uri: meal.mealImage } : undefined}
             className="w-[160px] h-[100px] rounded-2xl"
             resizeMode="cover"
           />
@@ -83,21 +84,31 @@ function BloodGlucoseSection({ meal }: { meal: MealDetailParams }) {
 
 // 영양 정보 섹션
 function NutritionInfoSection({ meal }: { meal: MealDetailParams }) {
-  // 예시 데이터 변환
+  // meal.nutrients에서 탄, 단, 지, 당 값을 추출
+  const carbs = meal.nutrients.find(n => n.label === '탄수화물')?.value ?? 0;
+  const protein = meal.nutrients.find(n => n.label === '단백질')?.value ?? 0;
+  const fat = meal.nutrients.find(n => n.label === '지방')?.value ?? 0;
+  const sugar = meal.nutrients.find(n => n.label === '당류')?.value ?? 0;
+  const total = carbs + protein + fat;
+  // 비율 계산 (합이 100이 되도록)
+  let percentCarbs = total ? Math.floor((carbs / total) * 100) : 0;
+  let percentProtein = total ? Math.floor((protein / total) * 100) : 0;
+  let percentFat = 100 - percentCarbs - percentProtein;
   const percentPills = [
-    { label: '탄', value: 40, color: 'bg-carbs' },
-    { label: '단', value: 20, color: 'bg-protein' },
-    { label: '지', value: 40, color: 'bg-fat' },
+    { label: '탄', value: percentCarbs, color: 'bg-carbs' },
+    { label: '단', value: percentProtein, color: 'bg-protein' },
+    { label: '지', value: percentFat, color: 'bg-fat' },
   ];
+  // 상세 영양 정보 표: meal.nutrients에서 탄단당지 가져오고, 나머지는 하드코딩
   const detailRows = [
-    { label: '탄수화물', value: '100g' },
-    { label: '당류', value: '10g', indent: true },
-    { label: '단백질', value: '50g' },
-    { label: '지방', value: '10g' },
-    { label: '트랜스지방', value: '7g', indent: true },
-    { label: '포화지방', value: '1g', indent: true },
-    { label: '콜레스테롤', value: '1mg' },
-    { label: '나트륨', value: '200mg' },
+    { label: '탄수화물', value: `${carbs}g` },
+    { label: '당류', value: `${sugar}g`, indent: true },
+    { label: '단백질', value: `${protein}g` },
+    { label: '지방', value: `${fat}g` },
+    { label: '트랜스지방', value: '1g', indent: true },
+    { label: '포화지방', value: '14g', indent: true },
+    { label: '콜레스테롤', value: '89mg' },
+    { label: '나트륨', value: '824mg' },
   ];
   return (
     <View className="bg-white rounded-2xl p-5 mb-6">
@@ -122,7 +133,7 @@ function NutritionInfoSection({ meal }: { meal: MealDetailParams }) {
       {/* 상세 영양 정보 표 */}
       <View>
         {detailRows.map((row, i) => (
-          <View key={row.label} className={`flex-row items-center py-1 border-b border-[#C9D7B6] ${i === detailRows.length - 1 ? 'border-b-0' : ''}`}>
+          <View key={row.label + i} className={`flex-row items-center py-1 border-b border-[#C9D7B6] ${i === detailRows.length - 1 ? 'border-b-0' : ''}`}> 
             <Text className={`flex-1 text-[17px] font-pretendard ${row.indent ? 'ml-4' : ''}`}>{row.label}</Text>
             <Text className="text-[17px] font-pretendard font-bold w-20 text-right">{row.value}</Text>
           </View>

@@ -25,6 +25,9 @@ interface MealState {
   setCurrentFat: (g: number) => void;
   setCurrentSugar: (g: number) => void;
   setGoals: (goals: {carbs: number, protein: number, fat: number, sugar: number}) => void;
+
+  hamburgerImageUri: string;
+  setHamburgerImageUri: (uri: string) => void;
 }
 
 export const useMealStore = create<MealState>((set) => ({
@@ -55,4 +58,6 @@ export const useMealStore = create<MealState>((set) => ({
     goalFat: goals.fat,
     goalSugar: goals.sugar,
   }),
+  hamburgerImageUri: '',
+  setHamburgerImageUri: (uri: string) => set({ hamburgerImageUri: uri }),
 })); 

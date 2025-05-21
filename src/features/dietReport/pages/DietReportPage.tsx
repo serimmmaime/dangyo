@@ -11,6 +11,8 @@ import IntakeRatio from '../components/IntakeRatio';
 import GlucoseSpikeCard from '../components/GlucoseSpikeCard';
 import MealSummaryCard from '../components/MealSummaryCard';
 import GlucoseGraphSection from '../components/GlucoseGraphSection';
+import { useMealStore } from '@/shared/stores/mealStore';
+const hamburgerImage = require('@/shared/assets/images/hamburger.jpg');
 
 const StyledView = styled(View);
 
@@ -39,10 +41,19 @@ const formatDate = (date: Date) => {
 };
 
 export default function DietReportPage() {
-  const [selectedDate, setSelectedDate] = useState(formatDate(new Date()));
+  const [selectedDate, setSelectedDate] = useState('2025.05.22');
   const [isLoading, setIsLoading] = useState(false);
   const [graphData, setGraphData] = useState([]);
   const navigation = useNavigation<NativeStackNavigationProp<ReportStackParamList>>();
+
+  const {
+    lunch,
+    currentCarbs, currentProtein, currentFat, currentSugar,
+    goalCarbs, goalProtein, goalFat, goalSugar,
+    hamburgerImageUri,
+  } = useMealStore();
+
+  const isHamburgerDay = selectedDate === '2025.05.22';
 
   const getNextDate = (dateStr: string) => {
     const date = new Date(dateStr.replace(/\./g, '-'));
@@ -82,39 +93,47 @@ export default function DietReportPage() {
 
   // 상세 페이지로 이동하는 함수
   const goToMealDetail = (type: string) => {
-    navigation.navigate('MealDetailPage', {
-      type,
-      date: selectedDate,
-      time: type === '점심' ? '오후 12:34' : '오후 6:45',
-      before: type === '점심' ? 104 : 110,
-      peak: type === '점심' ? 162 : 150,
-      after: type === '점심' ? 120 : 115,
-      peakDiff: type === '점심' ? 58 : 40,
-      mealImage: type === '점심'
-        ? 'https://assets.epicurious.com/photos/57c5c6d9cf9e9ad43de2d96e/16:9/w_1280,c_limit/the-ultimate-hamburger.jpg'
-        : 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=facearea&w=256&h=256',
-      menu: type === '점심' ? '햄버거' : '스테이크 외',
-      kcal: type === '점심' ? 500 : 650,
-      unit: '1개',
-      nutrients: type === '점심'
-        ? [
-            { label: '탄수화물', value: 100, unit: 'g' },
-            { label: '당류', value: 10, unit: 'g' },
-            { label: '단백질', value: 50, unit: 'g' },
-            { label: '지방', value: 10, unit: 'g' },
-            { label: '트랜스지방', value: 7, unit: 'g' },
-            { label: '포화지방', value: 1, unit: 'g' },
-            { label: '콜레스테롤', value: 1, unit: 'mg' },
-            { label: '나트륨', value: 200, unit: 'mg' },
-          ]
-        : [
-            { label: '탄수화물', value: 20, unit: 'g' },
-            { label: '당류', value: 10, unit: 'g' },
-            { label: '단백질', value: 45, unit: 'g' },
-            { label: '지방', value: 30, unit: 'g' },
-          ],
-      availableTypes: ['점심', '저녁'],
-    } as DangyoMealDetailPageParams);
+    if (type === '점심' && isHamburgerDay) {
+      navigation.navigate('MealDetailPage', {
+        type,
+        date: selectedDate,
+        time: '오후 1:14',
+        before: 104,
+        peak: 162,
+        after: 120,
+        peakDiff: 62,
+        mealImage: hamburgerImage,
+        menu: '햄버거',
+        kcal: lunch,
+        unit: '1개',
+        nutrients: [
+          { label: '탄수화물', value: currentCarbs, unit: 'g' },
+          { label: '당류', value: currentSugar, unit: 'g' },
+          { label: '단백질', value: currentProtein, unit: 'g' },
+          { label: '지방', value: currentFat, unit: 'g' },
+          { label: '트랜스지방', value: 1, unit: 'g' },
+          { label: '포화지방', value: 14, unit: 'g' },
+          { label: '콜레스테롤', value: 89, unit: 'mg' },
+          { label: '나트륨', value: 824, unit: 'mg' },
+
+        ],
+      });
+    } else {
+      navigation.navigate('MealDetailPage', {
+        type,
+        date: selectedDate,
+        time: type === '저녁' ? '오후 6:45' : '',
+        before: 0,
+        peak: 0,
+        after: 0,
+        peakDiff: 0,
+        mealImage: '',
+        menu: '',
+        kcal: 0,
+        unit: '',
+        nutrients: [],
+      });
+    }
   };
 
   return (
@@ -145,7 +164,7 @@ export default function DietReportPage() {
             const spikes = [
               {
                 mealType: '점심',
-                time: '오후 12:34',
+                time: '오후 1:14',
                 menu: '햄버거 외',
                 glucoseDiff: 62,
                 sugar: 20,
@@ -168,11 +187,11 @@ export default function DietReportPage() {
           <Text className="text-[20px] font-paperlogy-semibold mb-4">섭취 비율</Text>
           <IntakeRatio
             items={[
-              { label: '탄수화물', value: 180, goal: 200, percent: 90, color: 'bg-carbs', unit: 'g' },
-              { label: '단백질', value: 50, goal: 100, percent: 50, color: 'bg-protein', unit: 'g' },
-              { label: '지방', value: 90, goal: 75, percent: 120, color: 'bg-fat', unit: 'g' },
-              { label: '당류', value: 22, goal: 44, percent: 50, color: 'bg-sugar', unit: 'g' },
-              { label: '칼로리', value: 1800, goal: 2000, percent: 90, color: 'bg-calorie', unit: 'kcal' },
+              { label: '탄수화물', value: currentCarbs, goal: goalCarbs, percent: Math.floor((currentCarbs / goalCarbs) * 100), color: 'bg-carbs', unit: 'g' },
+              { label: '단백질', value: currentProtein, goal: goalProtein, percent: Math.floor((currentProtein / goalProtein) * 100), color: 'bg-protein', unit: 'g' },
+              { label: '지방', value: currentFat, goal: goalFat, percent: Math.floor((currentFat / goalFat) * 100), color: 'bg-fat', unit: 'g' },
+              { label: '당류', value: currentSugar, goal: goalSugar, percent: Math.floor((currentSugar / goalSugar) * 100), color: 'bg-sugar', unit: 'g' },
+              { label: '칼로리', value: lunch, goal: 2400, percent: Math.floor((lunch / 2400) * 100), color: 'bg-calorie', unit: 'kcal' },
             ]}
           />
         </View>
@@ -180,38 +199,22 @@ export default function DietReportPage() {
           <MealSection mealType="아침" hasRecord={false} />
           <MealSection
             mealType="점심"
-            hasRecord={true}
-            recordData={{
-              image: 'https://assets.epicurious.com/photos/57c5c6d9cf9e9ad43de2d96e/16:9/w_1280,c_limit/the-ultimate-hamburger.jpg',
-              kcal: 500,
+            hasRecord={isHamburgerDay}
+            recordData={isHamburgerDay ? {
+              image: hamburgerImage,
+              kcal: lunch,
               name: '햄버거',
-              time: '오후 12:34',
+              time: '오후 1:34',
               nutrients: [
-                { label: '탄', value: 40 },
-                { label: '단', value: 20 },
-                { label: '지', value: 40 },
-                { label: '당', value: 30 },
+                { label: '탄', value: Math.round((currentCarbs / (currentCarbs + currentProtein + currentFat)) * 100) },
+                { label: '단', value: Math.round((currentProtein / (currentCarbs + currentProtein + currentFat)) * 100) },
+                { label: '지', value: 100 - Math.round((currentCarbs / (currentCarbs + currentProtein + currentFat)) * 100) - Math.round((currentProtein / (currentCarbs + currentProtein + currentFat)) * 100) },
+                { label: '당', value: Math.floor((currentSugar / goalSugar) * 100) },
               ],
               onDetail: () => goToMealDetail('점심'),
-            }}
+            } : undefined}
           />
-          <MealSection
-            mealType="저녁"
-            hasRecord={true}
-            recordData={{
-              image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=facearea&w=256&h=256',
-              kcal: 650,
-              name: '스테이크 외',
-              time: '오후 6:45',
-              nutrients: [
-                { label: '탄', value: 20 },
-                { label: '단', value: 45 },
-                { label: '지', value: 30 },
-                { label: '당', value: 10 },
-              ],
-              onDetail: () => goToMealDetail('저녁'),
-            }}
-          />
+          <MealSection mealType="저녁" hasRecord={false} />
           <MealSection mealType="간식" hasRecord={false} />
         </View>
         <View className="mt-8">
