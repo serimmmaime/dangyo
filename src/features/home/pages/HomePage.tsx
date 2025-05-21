@@ -8,6 +8,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { requestDexcomAuth } from '@/shared/apis/glucose';
 import HomeGlucoseGraph from '@/features/home/components/HomeGlucoseGraph';
 import { Switch as CustomSwitch } from 'react-native-switch';
+import { useMealStore } from '@/shared/stores/mealStore';
 
 export default function HomeScreen() {
   const queryClient = useQueryClient();
@@ -43,6 +44,17 @@ export default function HomeScreen() {
 
   // 카드에 표시할 maxGlucose: 기존 값과 그래프 내 값 중 더 큰 값
   const displayMaxGlucose = Math.max(originalMaxGlucose, graphMaxGlucose);
+
+  const {
+    breakfast, lunch, dinner, snack,
+    currentCarbs, currentProtein, currentFat, currentSugar,
+    goalCarbs, goalProtein, goalFat, goalSugar,
+  } = useMealStore();
+  const totalKcal = breakfast + lunch + dinner + snack;
+  const carbsPercent = goalCarbs > 0 ? Math.floor((currentCarbs / goalCarbs) * 100) : 0;
+  const proteinPercent = goalProtein > 0 ? Math.floor((currentProtein / goalProtein) * 100) : 0;
+  const fatPercent = goalFat > 0 ? Math.floor((currentFat / goalFat) * 100) : 0;
+  const sugarPercent = goalSugar > 0 ? Math.floor((currentSugar / goalSugar) * 100) : 0;
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -144,16 +156,16 @@ export default function HomeScreen() {
           </Text>
         ) : null} */}
         <MealStatusCard
-          totalKcal={0}
+          totalKcal={totalKcal}
           goalKcal={2400}
-          breakfast={0}
-          lunch={0}
-          dinner={0}
-          snack={0}
-          carbs={0}
-          protein={0}
-          fat={0}
-          sugar={0}
+          breakfast={breakfast}
+          lunch={lunch}
+          dinner={dinner}
+          snack={snack}
+          carbs={carbsPercent}
+          protein={proteinPercent}
+          fat={fatPercent}
+          sugar={sugarPercent}
         />
       </ScrollView>
     </SafeAreaView>
