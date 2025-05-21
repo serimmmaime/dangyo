@@ -88,21 +88,21 @@ export default function GlucoseGraphSection({
         ) : (
           <View className="h-48 items-center justify-center">
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              <LineChart
-                data={sampleGraphData}
+            <LineChart
+              data={sampleGraphData}
                 width={500}
-                height={180}
-                isAnimated
-                curved
-                thickness={4}
-                color="#111"
-                areaChart={false}
-                xAxisLabelTextStyle={{fontSize: 13, color: '#222'}}
-                yAxisTextStyle={{fontSize: 13, color: '#222'}}
-                yAxisLabelWidth={32}
-                yAxisOffset={50}
-                noOfSections={4}
-                maxValue={200}
+              height={180}
+              isAnimated
+              curved
+              thickness={4}
+              color="#111"
+              areaChart={false}
+              xAxisLabelTextStyle={{fontSize: 13, color: '#222'}} 
+              yAxisTextStyle={{fontSize: 13, color: '#222'}}
+              yAxisLabelWidth={32}
+              yAxisOffset={50}
+              noOfSections={4}
+              maxValue={200}
                 showVerticalLines={false}
                 adjustToWidth={false}
                 initialSpacing={30}
@@ -116,7 +116,7 @@ export default function GlucoseGraphSection({
                     />
                   ) : null
                 }
-              />
+            />
             </ScrollView>
           </View>
         )}
