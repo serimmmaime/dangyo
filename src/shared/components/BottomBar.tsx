@@ -19,7 +19,6 @@ export const TAB_NAMES = {
   HOME: '홈',
   REPORT: '리포트',
   REGISTER: '식단등록',
-  CHALLENGE: '챌린지',
   MY: '마이',
 } as const;
 
@@ -27,7 +26,6 @@ const TAB_ITEMS = [
     { name: TAB_NAMES.HOME, icon: Home, selected: HomeSelected },
     { name: TAB_NAMES.REPORT, icon: Report, selected: ReportSelected },
     { name: TAB_NAMES.REGISTER, icon: Register, selected: RegisterSelected, rotate: true },
-    { name: TAB_NAMES.CHALLENGE, icon: Challenge, selected: ChallengeSelected },
     { name: TAB_NAMES.MY, icon: My, selected: MySelected },
 ];
 

@@ -51,9 +51,10 @@ export default function HomeScreen() {
     goalCarbs, goalProtein, goalFat, goalSugar,
   } = useMealStore();
   const totalKcal = breakfast + lunch + dinner + snack;
-  const carbsPercent = goalCarbs > 0 ? Math.floor((currentCarbs / goalCarbs) * 100) : 0;
-  const proteinPercent = goalProtein > 0 ? Math.floor((currentProtein / goalProtein) * 100) : 0;
-  const fatPercent = goalFat > 0 ? Math.floor((currentFat / goalFat) * 100) : 0;
+  const totalMacro = currentCarbs + currentProtein + currentFat;
+  const carbsPercent = totalMacro > 0 ? Math.round((currentCarbs / totalMacro) * 100) : 0;
+  const proteinPercent = totalMacro > 0 ? Math.round((currentProtein / totalMacro) * 100) : 0;
+  const fatPercent = totalMacro > 0 ? 100 - carbsPercent - proteinPercent : 0;
   const sugarPercent = goalSugar > 0 ? Math.floor((currentSugar / goalSugar) * 100) : 0;
 
   return (

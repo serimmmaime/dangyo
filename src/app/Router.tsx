@@ -56,7 +56,6 @@ export default function Router() {
       <Tab.Screen name="홈" component={HomeStackPage} />
       <Tab.Screen name="리포트" component={ReportStackPage} />
       <Tab.Screen name="식단등록" component={RegisterPage} />
-      <Tab.Screen name="챌린지" component={ChallengePage} />
       <Tab.Screen name="마이" component={MyPageStackPage} />
     </Tab.Navigator>
   );
