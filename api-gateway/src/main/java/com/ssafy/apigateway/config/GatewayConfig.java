@@ -44,6 +44,10 @@ public class GatewayConfig {
 					.filters(f -> f.filter(jwtFilter))
 				.uri("lb://GLUCOSE")
 			)
+			.route("glucose-doc", r -> r
+				.path("/v3/api-docs/api/v1/glucose", "/v3/api-docs/api/v1/glucose/**")
+				.uri("lb://GLUCOSE")
+			)
 			.route("test", r -> r
 				.path("/test/**")
 				.filters(f -> f.filter(jwtFilter))
