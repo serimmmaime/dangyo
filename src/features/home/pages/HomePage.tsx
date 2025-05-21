@@ -6,6 +6,8 @@ import MealStatusCard from '@/features/home/components/MealStatusCard';
 import RealtimeGlucoseStatus from '../components/RealtimeGlucoseStatus';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { requestDexcomAuth } from '@/shared/apis/glucose';
+import HomeGlucoseGraph from '@/features/home/components/HomeGlucoseGraph';
+import { Switch as CustomSwitch } from 'react-native-switch';
 
 export default function HomeScreen() {
   const queryClient = useQueryClient();
@@ -43,6 +45,32 @@ export default function HomeScreen() {
       <TitleTopBar />
       <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 32 }}>
         <GoalCard glucoseMin={70} glucoseMax={180} carbs={100} protein={0} fat={0} sugar={0} />
+
+        {/* 실시간 혈당 현황 타이틀+토글 */}
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: 365, alignSelf: 'center', marginTop: 16, marginBottom: 0 }}>
+          <Text style={{ color: '#444', fontSize: 22, fontWeight: 'bold' }}>실시간 혈당 현황</Text>
+          <CustomSwitch
+            value={isRealtimeOn}
+            onValueChange={handleSwitchChange}
+            disabled={false}
+            activeText={''}
+            inActiveText={''}
+            backgroundActive={'#A6C29F'}
+            backgroundInactive={'#ccc'}
+            circleActiveColor={'#fff'}
+            circleInActiveColor={'#fff'}
+            circleSize={32}
+            barHeight={32}
+            switchWidthMultiplier={52/32}
+            innerCircleStyle={{ elevation: 0, borderWidth: 0 }}
+            renderInsideCircle={() => null}
+            containerStyle={{ borderWidth: 0, margin: 0, padding: 0, backgroundColor: 'transparent' }}
+          />
+        </View>
+
+        {/* 실시간 혈당 현황 토글이 켜져 있을 때만 그래프 표시 */}
+        {isRealtimeOn && <HomeGlucoseGraph />}
+
         {/* Dexcom 인증 요청 버튼 */}
         <TouchableOpacity
           onPress={handleDexcomAuth}
@@ -75,14 +103,7 @@ export default function HomeScreen() {
           </Text>
         ) : null}
 
-        <RealtimeGlucoseStatus
-          isRealtimeOn={isRealtimeOn}
-          isDeviceConnected={true}
-          onSwitchChange={handleSwitchChange}
-          glucoseValue={glucoseValue}
-          maxGlucose={maxGlucose}
-          abnormalCount={abnormalCount}
-        />
+        {/* MealStatusCard만 남김 */}
         <MealStatusCard
           totalKcal={250}
           goalKcal={1000}
