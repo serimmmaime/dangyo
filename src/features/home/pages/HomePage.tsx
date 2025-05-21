@@ -48,7 +48,7 @@ export default function HomeScreen() {
     <SafeAreaView style={{ flex: 1 }}>
       <TitleTopBar />
       <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 32 }}>
-        <GoalCard glucoseMin={70} glucoseMax={180} carbs={100} protein={0} fat={0} sugar={0} />
+        <GoalCard glucoseMin={70} glucoseMax={180} carbs={0} protein={0} fat={0} sugar={0} />
 
         {/* 실시간 혈당 현황 타이틀+토글 */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: 365, alignSelf: 'center', marginTop: 16, marginBottom: 0 }}>

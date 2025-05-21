@@ -35,11 +35,9 @@ export default function MealStatusCard({
   const radius = 90;
   const stroke = 12;
   const circumference = 2 * Math.PI * radius;
-  // 9시(180도)에서 시작, 시계방향
-  const startAngle = 180;
-  const offset = circumference * (startAngle / 360);
+  const startAngle = 180; // 9시 방향
+  // progress: 0~circumference
   const progress = (percent / 100) * circumference;
-  const dashoffset = offset + progress; // 9시에서 시작, 시계방향
 
   // 식사별 정보 (저녁 배경 통일)
   const meals = [
@@ -78,19 +76,21 @@ export default function MealStatusCard({
             strokeWidth={stroke}
             fill="none"
           />
-          <Circle
-            cx={100}
-            cy={100}
-            r={radius}
-            stroke="#7BA888"
-            strokeWidth={stroke}
-            fill="none"
-            strokeDasharray={`${circumference},${circumference}`}
-            strokeDashoffset={dashoffset}
-            strokeLinecap="round"
-            rotation={startAngle}
-            origin="100,100"
-          />
+          {percent > 0 && (
+            <Circle
+              cx={100}
+              cy={100}
+              r={radius}
+              stroke="#7BA888"
+              strokeWidth={stroke}
+              fill="none"
+              strokeDasharray={`${circumference},${circumference}`}
+              strokeDashoffset={circumference - progress}
+              strokeLinecap="round"
+              rotation={startAngle}
+              origin="100,100"
+            />
+          )}
         </Svg>
         <View
           style={{
