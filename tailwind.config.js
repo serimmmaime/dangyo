@@ -34,6 +34,8 @@ module.exports = {
                 protein: '#81A969',
                 fat: '#6D7D4F',
                 calorie: '#FFF1D6',
+
+                backgroundGray: '#F2F2F7',
             },
             fontFamily: {
                 'paperlogy': ['"Paperlogy-4Regular"'],
