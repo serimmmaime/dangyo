@@ -1,7 +1,8 @@
-import { View, Text, TouchableOpacity, ActivityIndicator, Modal, Image } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, Modal, Image, ScrollView } from 'react-native';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import { useState } from 'react';
 import { LineChart } from 'react-native-gifted-charts';
+import React from 'react';
 
 // 한글 달력 locale 설정
 LocaleConfig.locales['ko'] = {
@@ -33,12 +34,12 @@ interface GlucoseGraphSectionProps {
 }
 
 const sampleGraphData = [
-  { value: 110, label: '9시' },
+  { value: 110, label: '9시', mealImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=facearea&w=256&h=256' },
   { value: 115, label: '10시' },
   { value: 120, label: '11시' },
-  { value: 160, label: '12시', mealImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=facearea&w=256&h=256' },
-  { value: 180, label: '13시', mealImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=facearea&w=256&h=256' },
-  { value: 140, label: '14시' },
+  { value: 160, label: '12시', mealImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=facearea&w=256&h=256' },
+  { value: 180, label: '13시', mealImage: 'https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=facearea&w=256&h=256' },
+  { value: 140, label: '14시', mealImage: 'https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=facearea&w=256&h=256' },
 ];
 
 export default function GlucoseGraphSection({
@@ -86,39 +87,37 @@ export default function GlucoseGraphSection({
           </View>
         ) : (
           <View className="h-48 items-center justify-center">
-            <LineChart
-              data={sampleGraphData}
-              width={320}
-              height={180}
-              isAnimated
-              curved
-              thickness={4}
-              color="#111"
-              areaChart={false}
-              xAxisLabelTextStyle={{fontSize: 13, color: '#222'}} 
-              yAxisTextStyle={{fontSize: 13, color: '#222'}}
-              yAxisLabelWidth={32}
-              yAxisOffset={50}
-              noOfSections={4}
-              maxValue={200}
-              customDataPoint={(item: any) =>
-                item.mealImage ? (
-                  <Image
-                    source={{ uri: item.mealImage }}
-                    style={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: 16,
-                      borderWidth: 2,
-                      borderColor: '#fff',
-                      marginBottom: 8,
-                    }}
-                  />
-                ) : (
-                  <View style={{ width: 0, height: 0 }} />
-                )
-              }
-            />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <LineChart
+                data={sampleGraphData}
+                width={500}
+                height={180}
+                isAnimated
+                curved
+                thickness={4}
+                color="#111"
+                areaChart={false}
+                xAxisLabelTextStyle={{fontSize: 13, color: '#222'}}
+                yAxisTextStyle={{fontSize: 13, color: '#222'}}
+                yAxisLabelWidth={32}
+                yAxisOffset={50}
+                noOfSections={4}
+                maxValue={200}
+                showVerticalLines={false}
+                adjustToWidth={false}
+                initialSpacing={30}
+                spacing={60}
+                scrollToEnd={false}
+                customDataPoint={(point: any) =>
+                  point.mealImage ? (
+                    <Image
+                      source={{ uri: point.mealImage }}
+                      style={{ width: 32, height: 32, borderRadius: 16, position: 'absolute', top: -40, left: -16, borderWidth: 2, borderColor: '#fff' }}
+                    />
+                  ) : null
+                }
+              />
+            </ScrollView>
           </View>
         )}
       </View>

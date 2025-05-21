@@ -93,7 +93,16 @@ export default function FoodAnalyzeResultPage() {
   }, [imageUris]);
 
   const handleDelete = (id: number) => {
-    setFoods(prev => prev.filter(food => food.id !== id));
+    if (foods.length === 1) {
+      Alert.alert('안내', '음식을 최소 한 개는 기록해주세요.');
+      return;
+    }
+    Alert.alert('삭제', '정말 삭제하시겠습니까?', [
+      { text: '취소', style: 'cancel' },
+      { text: '삭제', style: 'destructive', onPress: () => {
+        setFoods(prev => prev.filter(food => food.id !== id));
+      }},
+    ]);
   };
 
   const handleEditName = (id: number, editing: boolean) => {
