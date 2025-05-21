@@ -1,26 +1,30 @@
-import {View, Text, Image, ImageSourcePropType} from 'react-native';
+import {Text, Image, ImageSourcePropType, TouchableOpacity} from 'react-native';
 import {styled} from 'nativewind';
 
-const StyledView = styled(View);
+const StyledTouchable = styled(TouchableOpacity);
 const StyledText = styled(Text);
 const StyledImage = styled(Image);
 
 interface MyPageMenuProps {
   icon: ImageSourcePropType;
   label: string;
+  onPress: () => void;
 }
 
-export default function MyPageMenu({icon, label}: MyPageMenuProps) {
+export default function MyPageMenu({icon, label, onPress}: MyPageMenuProps) {
   return (
-    <StyledView className="flex-row items-center justify-center bg-white px-4 py-5 rounded-[20px]">
+    <StyledTouchable
+      onPress={onPress}
+      activeOpacity={0.8}
+      className="flex-row items-center bg-white px-6 py-6 mx-4 my-2 rounded-[20px]">
       <StyledImage
         source={icon}
-        className="w-[60px] h-[60px] mr-4"
+        className="w-[50px] h-[50px] mr-6"
         resizeMode="contain"
       />
-      <StyledText className="text-[24px] text-gray-800 font-medium">
+      <StyledText className="text-[20px] text-gray-800 font-medium">
         {label}
       </StyledText>
-    </StyledView>
+    </StyledTouchable>
   );
 }
