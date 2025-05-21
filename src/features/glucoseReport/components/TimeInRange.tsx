@@ -45,13 +45,13 @@ export default function TimeInRange() {
       <RangeItem
         label="목표 범위"
         range=">70 - 180 mg/dL"
-        value="99%(목표: 70%이상)"
+        value="100%(목표: 70%이상)"
         colorClass="text-avocado"
       />
       <RangeItem
         label="낮음"
         range=">54 - 69 mg/dL"
-        value="1%(목표: 4%미만)"
+        value="0%(목표: 4%미만)"
         colorClass="text-pink"
       />
       <RangeItem

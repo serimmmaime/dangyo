@@ -7,30 +7,16 @@ const StyledText = styled(Text);
 
 interface DailyGlucoseProfileGraphProps {
   dayNumber: number;
+  glucoseData: { value: number }[];
 }
 
 const DailyGlucoseProfileGraph = ({
-  dayNumber,
+  dayNumber, glucoseData
 }: DailyGlucoseProfileGraphProps) => {
   const screenWidth = Dimensions.get('window').width;
   const boxWidth = screenWidth * 0.45;
   const boxHeight = 100;
-
-  const glucoseData = [
-    {value: 100},
-    {value: 95},
-    {value: 90},
-    {value: 92},
-    {value: 110},
-    {value: 93},
-    {value: 130},
-    {value: 90},
-    {value: 160},
-    {value: 110},
-    {value: 150},
-    {value: 90},
-    {value: 100},
-  ];
+  const dataCnt = glucoseData.length;
 
   return (
     <View className="items-center justify-center">
@@ -56,11 +42,11 @@ const DailyGlucoseProfileGraph = ({
           color="#000"
           curved
           hideDataPoints
-          spacing={8}
-          initialSpacing={10}
+          spacing={5.5}
+          initialSpacing={10 + 5.5 * (25 - dataCnt)}
           endSpacing={10}
-          maxValue={200}
-          yAxisOffset={-32}
+          maxValue={220}
+          yAxisOffset={-42}
           yAxisColor="transparent"
           xAxisColor="transparent"
           yAxisTextStyle={{color: 'transparent'}}
