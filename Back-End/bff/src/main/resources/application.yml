@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bff
+
+services:
+  user: ${USER_URL}
+  glucose: ${GLUCOSE_URL}
+  food: ${FOOD_URL}
+  meal: ${MEAL_URL}
+  nutrition: ${NUTRITION_URL}
+  gpt: ${GPT_URL}
+  report: ${REPORT_URL}
+  challenge: ${CHALLENGE_URL}
+  notification: ${NOTIFICATION_URL}
+
+external:
+  gpt:
+    api-key: ${OPENAI_API_KEY}
+  nutrition:
+    api-key: ${NUTRITION_API_KEY}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${BASE_URL}:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+cloud:
+  aws:
+    region:
+      static: ap-northeast-2
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    s3:
+      bucket: dangyo
