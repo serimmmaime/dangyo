@@ -20,18 +20,18 @@ interface MealStatusCardProps {
 }
 
 export default function MealStatusCard({
-  totalKcal = 250,
-  goalKcal = 1000,
+  totalKcal = 0,
+  goalKcal = 2400,
   breakfast = 0,
-  lunch = 200,
-  dinner = 300,
+  lunch = 0,
+  dinner = 0,
   snack = 0,
   carbs = 0,
-  protein = 10,
-  fat = 20,
-  sugar = 30,
+  protein = 0,
+  fat = 0,
+  sugar = 0,
 }: Partial<MealStatusCardProps>) {
-  const percent = Math.min((totalKcal / goalKcal) * 100, 100);
+  const percent = goalKcal > 0 && totalKcal > 0 ? Math.min(100, Math.round((totalKcal / goalKcal) * 100)) : 0;
   const radius = 90;
   const stroke = 12;
   const circumference = 2 * Math.PI * radius;

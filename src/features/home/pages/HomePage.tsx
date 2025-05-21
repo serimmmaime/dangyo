@@ -20,8 +20,9 @@ export default function HomeScreen() {
   };
   // 임시 하드코딩 데이터 (나중에 백엔드 연동)
   const glucoseValue = 120;
-  const maxGlucose = 180;
-  const abnormalCount = 6;
+  const originalMaxGlucose = 0;
+  const [graphMaxGlucose, setGraphMaxGlucose] = useState(0);
+  const [abnormalCount, setAbnormalCount] = useState(0);
 
   // Dexcom 인증 요청 관련 상태
   const [authResult, setAuthResult] = useState('');
@@ -39,6 +40,9 @@ export default function HomeScreen() {
       setAuthLoading(false);
     }
   };
+
+  // 카드에 표시할 maxGlucose: 기존 값과 그래프 내 값 중 더 큰 값
+  const displayMaxGlucose = Math.max(originalMaxGlucose, graphMaxGlucose);
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -68,11 +72,48 @@ export default function HomeScreen() {
           />
         </View>
 
-        {/* 실시간 혈당 현황 토글이 켜져 있을 때만 그래프 표시 */}
-        {isRealtimeOn && <HomeGlucoseGraph />}
+        {/* 그래프 (가운데 정렬) */}
+        {isRealtimeOn && (
+          <HomeGlucoseGraph
+            onStatsChange={(max, abn) => {
+              setGraphMaxGlucose(max);
+              setAbnormalCount(abn);
+            }}
+          />
+        )}
+
+        {/* 금일 최고혈당/이상 혈당 감지 카드 */}
+        <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 16 }}>
+          <View style={{
+            backgroundColor: '#fff',
+            borderRadius: 20,
+            paddingVertical: 16,
+            paddingHorizontal: 28,
+            marginHorizontal: 8,
+            alignItems: 'center',
+            minWidth: 140,
+            elevation: 1,
+          }}>
+            <Text style={{ color: '#888', fontWeight: 'bold', fontSize: 18, marginBottom: 2 }}>금일 최고혈당</Text>
+            <Text style={{ color: '#FF6B6B', fontWeight: 'bold', fontSize: 22 }}>{displayMaxGlucose}mg/dL</Text>
+          </View>
+          <View style={{
+            backgroundColor: '#fff',
+            borderRadius: 20,
+            paddingVertical: 16,
+            paddingHorizontal: 28,
+            marginHorizontal: 8,
+            alignItems: 'center',
+            minWidth: 140,
+            elevation: 1,
+          }}>
+            <Text style={{ color: '#888', fontWeight: 'bold', fontSize: 18, marginBottom: 2 }}>이상 혈당 감지</Text>
+            <Text style={{ color: '#FF6B6B', fontWeight: 'bold', fontSize: 22 }}>{abnormalCount}회</Text>
+          </View>
+        </View>
 
         {/* Dexcom 인증 요청 버튼 */}
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={handleDexcomAuth}
           style={{
             backgroundColor: '#e0f7fa',
@@ -101,20 +142,18 @@ export default function HomeScreen() {
           >
             {authResult}
           </Text>
-        ) : null}
-
-        {/* MealStatusCard만 남김 */}
+        ) : null} */}
         <MealStatusCard
-          totalKcal={250}
-          goalKcal={1000}
+          totalKcal={0}
+          goalKcal={2400}
           breakfast={0}
-          lunch={200}
-          dinner={300}
+          lunch={0}
+          dinner={0}
           snack={0}
           carbs={0}
-          protein={10}
-          fat={20}
-          sugar={30}
+          protein={0}
+          fat={0}
+          sugar={0}
         />
       </ScrollView>
     </SafeAreaView>

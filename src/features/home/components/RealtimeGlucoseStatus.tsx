@@ -15,9 +15,9 @@ export default function RealtimeGlucoseStatus({
   isRealtimeOn = true,
   isDeviceConnected = true,
   onSwitchChange,
-  glucoseValue = 120,
-  maxGlucose = 180,
-  abnormalCount = 6,
+  glucoseValue = 0,
+  maxGlucose = 0,
+  abnormalCount = 0,
 }: RealtimeGlucoseStatusProps) {
   // 내부 상태로 애니메이션 담당
   const [localSwitch, setLocalSwitch] = useState(isRealtimeOn);
