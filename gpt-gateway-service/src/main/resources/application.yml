@@ -1,0 +1,17 @@
+server:
+  port: 8086
+
+
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+gms:
+  openai:
+    base-url: ${OPENAI_BASE_URL}
+    api-key: ${OPENAI_API_KEY}
+

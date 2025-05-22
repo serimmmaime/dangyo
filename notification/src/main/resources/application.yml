@@ -1,0 +1,41 @@
+server:
+  port: 8009
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${DISCOVERY_URL}/eureka
+  instance:
+    prefer-ip-address: true
+
+
+spring:
+  application:
+    name: notification
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST}:${NOTIFICATION_MYSQL_PORT}/${NOTIFICATION_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
+    username: root
+    password: ${MYSQL_ROOT_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      initialization-fail-timeout: -1
+
+springdoc:
+  api-docs:
+    version: openapi_3_1
+    enabled: true
+    path: /v3/api-docs/api/v1/notification
+    # ????? ????? prefix? ???? ???? ?? ??? ??
+  enable-spring-security: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+openapi:
+  service:
+    url: http://localhost
+
+firebase:
+  project-id: dangyo-96222

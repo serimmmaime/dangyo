@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Gateway 테스트</title>
+</head>
+<body>
+  <h1>API Gateway 테스트</h1>
+
+  <div>
+    <button id="btn-test">Public /test/hello 호출</button>
+    <p id="test-resp"></p>
+  </div>
+
+  <div>
+    <h2>Protected /users/profile 호출</h2>
+    <input type="text" id="jwt-token" placeholder="JWT 토큰 입력" size="50" />
+    <button id="btn-protected">호출</button>
+    <p id="protected-resp"></p>
+  </div>
+
+  <div>
+    <h2>OAuth2 로그인 테스트</h2>
+    <button id="btn-oauth">OAuth2 로그인 URL로 이동</button>
+  </div>
+
+  <script>
+    document.getElementById('btn-test').addEventListener('click', async () => {
+      const respEl = document.getElementById('test-resp');
+      try {
+        const res = await fetch('/test/hello');
+        const text = await res.text();
+        respEl.textContent = `Status ${res.status}: ${text}`;
+      } catch (err) {
+        respEl.textContent = `Error: ${err}`;
+      }
+    });
+
+    document.getElementById('btn-protected').addEventListener('click', async () => {
+      const token = document.getElementById('jwt-token').value;
+      fetch('http://localhost:8000/api/v1/authuser/info', {
+        method: 'GET',
+        // mode: 'cors',
+        credentials: 'omit',
+        headers: {
+          'Authorization': 'Bearer ' + token
+        }
+      })
+              .then(async res => {
+                if (!res.ok) {
+                  const text = await res.text();
+                  throw new Error(`Status ${res.status}: ${text}`);
+                }
+                return res.json();
+              })
+              .then(data => {
+                console.log('User Info:', data);
+                // 화면에 뿌리거나 다음 로직 처리
+              })
+              .catch(err => {
+                console.error('Fetch Error:', err);
+              });
+    });
+
+    document.getElementById('btn-oauth').addEventListener('click', () => {
+      window.location.href = 'http://localhost:8000/oauth2/authorization/kakao';
+    });
+  </script>
+</body>
+</html>

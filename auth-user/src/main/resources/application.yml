@@ -1,0 +1,69 @@
+server:
+  port: 8091
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${DISCOVERY_URL}/eureka
+  instance:
+    prefer-ip-address: true
+
+spring:
+  application:
+    name: auth-user
+  security:
+    oauth2:
+      client:
+        registration:
+          kakao:
+            client-name: kakao
+            client-id: ${KAKAO_REST_API_KEY}
+            client-secret: ${KAKAO_CLIENT_SECRET}
+            redirect-uri: ${OAUTH_BASE_URL}/api/v1/oauth2/code/kakao
+            client-authentication-method: client_secret_post
+            authorization-grant-type: authorization_code
+            scope:
+              - account_email
+        provider:
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id
+  jwt:
+    secret: ${JWT_SECRET_KEY}  # Base64 ???? 32??? ?? ?
+    #  access_expiration_time: 7200000               # 2?? (1000*60*60*2)
+    access_expiration_time: 43200000               # 12?? (1000*60*60*12)
+    refresh_expiration_time: 2592000000
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST}:${AUTH_USER_MYSQL_PORT}/${AUTH_USER_MYSQL_DATABASE}?serverTimezone=UTC&characterEncoding=UTF-8&useUnicode=true
+    username: root
+    password: ${MYSQL_ROOT_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      initialization-fail-timeout: -1
+
+springdoc:
+  api-docs:
+    version: openapi_3_1
+    enabled: true
+    path: /v3/api-docs/api/v1/authuser
+    # 게이트웨이 라우팅에서 prefix를 제거하지 않았다면 해당 설정을 추가
+  enable-spring-security: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+openapi:
+  service:
+    url: ${USER_URL}
+
+aws:
+  s3:
+    bucket: dangyo
+    region: ap-northeast-2
+    credentials:
+      accessKey: ${***REMOVED***}
+      secretKey: ${***REMOVED***}

@@ -1,0 +1,16 @@
+# IDE 설정 무시
+.idea/
+*.iml
+
+# 빌드 산출물 무시
+/build/
+out/
+target/
+
+# 환경설정 파일 무시
+**/application.yml
+.env
+
+# OS 관련 파일
+.DS_Store
+Thumbs.db
