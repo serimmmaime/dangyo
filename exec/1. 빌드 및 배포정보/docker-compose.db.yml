@@ -1,0 +1,119 @@
+services:
+  dangyo-db-auth-user:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${AUTH_USER_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${AUTH_USER_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/auth-user:/docker-entrypoint-initdb.d
+
+  dangyo-db-glucose:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${GLUCOSE_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${GLUCOSE_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/glucose:/docker-entrypoint-initdb.d
+
+  dangyo-db-food:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${FOOD_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${FOOD_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/food:/docker-entrypoint-initdb.d
+
+  dangyo-db-meal:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${MEAL_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${MEAL_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/meal:/docker-entrypoint-initdb.d
+
+  dangyo-db-report:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${REPORT_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${REPORT_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/report:/docker-entrypoint-initdb.d
+
+  dangyo-db-challenge:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${CHALLENGE_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${CHALLENGE_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/challenge:/docker-entrypoint-initdb.d
+
+  dangyo-db-notification:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "${NOTIFICATION_MYSQL_PORT}:3306"
+    environment:
+      MYSQL_DATABASE: ${NOTIFICATION_MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/notification:/docker-entrypoint-initdb.d

@@ -1,4 +1,4 @@
 OS : Ubuntu 22.04.4 LTS
-JVM : java17
+JVM : java21
 Node : v22.14.0
-IDE : vscode, (Intellij 24.3.2.2)
+IDE : vscode, (Intellij 24.3.4.1)
