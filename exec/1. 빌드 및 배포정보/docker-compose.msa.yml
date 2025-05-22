@@ -1,0 +1,139 @@
+version: "3.8"
+
+services:
+  discovery-server:
+    build:
+      context: ./discovery-server
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    restart: always
+    env_file:
+      - .env
+
+  auth-user:
+    build:
+      context: ./auth-user
+    container_name: auth-user
+    ports:
+      - "8091:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  bff:
+    build:
+      context: ./bff
+    container_name: bff
+    ports:
+      - "8080:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  glucose:
+    build:
+      context: ./glucose
+    container_name: glucose
+    ports:
+      - "8082:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  food-service:
+    build:
+      context: ./food-service
+    container_name: food-service
+    ports:
+      - "8083:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  meal-service:
+    build:
+      context: ./meal-service
+    container_name: meal-service
+    ports:
+      - "8084:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  gpt-gateway-service:
+    build:
+      context: ./gpt-gateway-service
+    container_name: gpt-gateway-service
+    ports:
+      - "8086:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  report-service:
+    build:
+      context: ./report-service
+    container_name: report-service
+    ports:
+      - "8087:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  notification:
+    build:
+      context: ./notification
+    container_name: notification
+    ports:
+      - "8089:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8000:8080"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - discovery-server
+      - auth-user
+      - bff
+      - glucose
+      - food-service
+      - meal-service
+      - gpt-gateway-service
+      - report-service
+      - notification
+
+  nginx:
+    image: nginx:1.25
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ../nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api-gateway
+    restart: always
