@@ -9,33 +9,21 @@ import lombok.Getter;
 @Getter
 public class DexcomConfig {
 
-	// @Value("${dexcom.client-id}")
-	// private String clientId;
-	//
-	// @Value("${dexcom.client-secret}")
-	// private String clientSecret;
-	//
-	// @Value("${dexcom.redirect-uri}")
-	// private String redirectUri;
-	//
-	// private final String AUTHORIZATION_ENDPOINT = "https://api.dexcom.eu/v2/oauth2/login";
-	//
-	// private final String TOKEN_ENDPOINT         = "https://api.dexcom.eu/v2/oauth2/token";
-	//
-	// private final String EGV_ENDPOINT           = "https://api.dexcom.eu/v3/users/self/egvs";
-	//
-	// private final String DEVICE_ENDPOINT        = "https://api.dexcom.eu/v3/users/self/devices";
-
-	// 샌드박스용
-	@Value("${dexcom.client-id-sendbox}")
+	@Value("${dexcom.client-id}")
 	private String clientId;
-	@Value("${dexcom.client-secret-sendbox}")
+
+	@Value("${dexcom.client-secret}")
 	private String clientSecret;
-	@Value("${dexcom.redirect-uri-sendbox}")
+
+	@Value("${dexcom.redirect-uri}")
 	private String redirectUri;
-	private final String AUTHORIZATION_ENDPOINT = "https://sandbox-api.dexcom.com/v2/oauth2/login";
-	private final String TOKEN_ENDPOINT         = "https://sandbox-api.dexcom.com/v2/oauth2/token";
-	private final String EGV_ENDPOINT           = "https://sandbox-api.dexcom.com/v3/users/self/egvs";
-	private final String DEVICE_ENDPOINT        = "https://sandbox-api.dexcom.com/v3/users/self/devices";
+
+	private final String AUTHORIZATION_ENDPOINT = "https://api.dexcom.eu/v2/oauth2/login";
+
+	private final String TOKEN_ENDPOINT         = "https://api.dexcom.eu/v2/oauth2/token";
+
+	private final String EGV_ENDPOINT           = "https://api.dexcom.eu/v3/users/self/egvs";
+
+	private final String DEVICE_ENDPOINT        = "https://api.dexcom.eu/v3/users/self/devices";
 }
 
