@@ -6,7 +6,7 @@ eureka:
     register-with-eureka: true
     fetch-registry: true
     service-url:
-      defaultZone: ${BASE_URL}:8761/eureka
+      defaultZone: ${DISCOVERY_URL}/eureka
   instance:
     prefer-ip-address: true
 
@@ -35,7 +35,7 @@ springdoc:
 
 openapi:
   service:
-    url: ${BASE_URL}
+    url: http://localhost
 
 firebase:
   project-id: dangyo-96222
