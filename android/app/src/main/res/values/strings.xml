@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Dangyo_Front</string>
+    <string name="kakao_app_key">0c3529c3a9701b18b4a55da8677b33b0</string>
 </resources>

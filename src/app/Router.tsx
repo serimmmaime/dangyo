@@ -1,9 +1,10 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createStackNavigator} from '@react-navigation/stack';
+
 import BottomBar from '@/shared/components/BottomBar';
+
 import HomePage from '@/features/home/pages/HomePage';
 import RegisterPage from '@/features/register_food/pages/RegisterPage';
-import ChallengePage from '@/features/challenge/pages/ChallengePage';
 import MyPage from '@/features/my/pages/MyPage';
 import GlucoseReportPage from '@/features/glucoseReport/pages/GlucoseReportPage';
 import DietReportPage from '@/features/dietReport/pages/DietReportPage';
@@ -15,22 +16,21 @@ const ReportStack = createStackNavigator();
 const HomeStack = createStackNavigator();
 const MyPageStack = createStackNavigator();
 
+// 리포트 탭에 연결된 Stack
 function ReportStackPage() {
   return (
-    <ReportStack.Navigator
-      screenOptions={{headerShown: false}}
-      initialRouteName="GlucoseReportPage">
+    <ReportStack.Navigator screenOptions={{headerShown: false}}>
       <ReportStack.Screen
         name="GlucoseReportPage"
         component={GlucoseReportPage}
       />
       <ReportStack.Screen name="DietReportPage" component={DietReportPage} />
       <ReportStack.Screen name="MealDetailPage" component={MealDetailPage} />
-      {/* <ReportStack.Screen name="TestPage" component={TestPage} /> */}
     </ReportStack.Navigator>
   );
 }
 
+// 홈 탭에 연결된 Stack
 function HomeStackPage() {
   return (
     <HomeStack.Navigator screenOptions={{headerShown: false}}>
@@ -39,6 +39,7 @@ function HomeStackPage() {
   );
 }
 
+// 마이페이지 탭에 연결된 Stack
 function MyPageStackPage() {
   return (
     <MyPageStack.Navigator screenOptions={{headerShown: false}}>
@@ -48,6 +49,7 @@ function MyPageStackPage() {
   );
 }
 
+// 전체 탭 네비게이터
 export default function Router() {
   return (
     <Tab.Navigator
