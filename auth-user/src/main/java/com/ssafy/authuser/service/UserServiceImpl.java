@@ -45,7 +45,7 @@ public class UserServiceImpl implements UserService {
 		float updatedWeight = user.getWeight();
 		String updatedDiabetes = user.getDiabetes();
 
-		if (requestDto.nickname() != null) {
+		if (requestDto.nickname() != null && !requestDto.nickname().isEmpty()){
 			updatedNickname = requestDto.nickname();
 		}
 
@@ -57,7 +57,7 @@ public class UserServiceImpl implements UserService {
 			updatedWeight = requestDto.weight();
 		}
 
-		if (requestDto.diabetes() != null) {
+		if (requestDto.diabetes() != null && !requestDto.diabetes().isEmpty()) {
 			updatedDiabetes = requestDto.diabetes();
 		}
 

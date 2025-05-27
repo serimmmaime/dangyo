@@ -15,9 +15,6 @@ public class GatewayConfig {
 	@Autowired
 	private JwtAuthenticationFilter jwtFilter;
 
-	@Value("${baseurl}")
-	private String baseurl;
-
 	@Bean
 	public RouteLocator customRoutes(RouteLocatorBuilder builder) {
 		return builder.routes()
@@ -29,11 +26,24 @@ public class GatewayConfig {
 				.path("/api/v1/glucose/auth", "/api/v1/glucose/code/**")
 				.uri("lb://GLUCOSE")
 			)
+			.route("glucose-doc", r -> r
+				.path("/v3/api-docs/api/v1/glucose", "/v3/api-docs/api/v1/glucose/**")
+				.uri("lb://GLUCOSE")
+			)
 				.route("auth_user", r -> r
 					.path("/api/v1/authuser/**")
 					.filters(f -> f.filter(jwtFilter))
 					.uri("lb://AUTH-USER")
 				)
+			.route("notification", r -> r
+				.path("/api/v1/notification/**")
+				.filters(f -> f.filter(jwtFilter))
+				.uri("lb://NOTIFICATION")
+			)
+			.route("notification", r -> r
+				.path("/v3/api-docs/api/v1/notification", "/v3/api-docs/api/v1/notification/**")
+				.uri("lb://NOTIFICATION")
+			)
 				.route("mobile_bff", r -> r
 					.path("/api/v1/foods/**", "/api/v1/meals/**", "/api/v1/reports/**", "api/v1/challenge/**", "/api/v1/notification/**", "/api/v1/bfftest/**")
 					.filters(f -> f.filter(jwtFilter))
