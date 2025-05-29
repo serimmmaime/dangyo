@@ -1,4 +1,4 @@
-# 당요 <img src="./resources/cat_fairy.png" width="40" height="40">
+# 당요 <img src="./resources/cat_fairy.svg" width="40" height="40">
 
 > 혈당 분석과 식단 기록을 통해 당뇨 환자의 건강 관리를 돕는 서비스
 
@@ -39,7 +39,7 @@
 ## 시스템 아키텍처
 
 <p align="center">
-  <img src="" alt="Architecture Diagram" width="600"/>
+  <img src="./resources/architecture.svg" alt="Architecture Diagram" width="600"/>
 </p>
 
 ---
@@ -59,13 +59,13 @@
 ## 요구사항 명세서
 
 <p align="center">
-  <img src="" alt="Requirement Statement" width="600"/>
+  <img src="./resources/SRS.png" alt="Requirement Statement" width="600"/>
 </p>
 
 ## API 명세서
 
 <p align="center">
-  <img src="" alt="API Statement" width="600"/>
+  <img src="./resources/API.png" alt="API Statement" width="600"/>
 </p>
 
 ## Figma
@@ -80,7 +80,7 @@
 ## ERD
 
 <p align="center">
-  <img src="" alt="ERD Diagram" width="600"/>
+  <img src="./resources/erd.png" alt="ERD Diagram" width="600"/>
 </p>
 
 ---
@@ -89,44 +89,12 @@
 
 | 이름   | 역할         | 담당                                 |
 | ------ | ------------ | ------------------------------------ |
-| 강현지 | PM, Frontend | 일정관리/혈당/로그인/마이페이지/알림 |
+| 강현지 | PM, Frontend | 일정관리/혈당/로그인/마이페이지 |
 | 이주호 | Frontend     | 메인페이지/식단                      |
 | 김범준 | Backend      | 혈당/리포트                          |
 | 예세림 | Backend      | 식단                                 |
-| 하정수 | Backend      | MSA 설계/로그인/알림                 |
+| 하정수 | Backend      | MSA 설계/로그인                 |
 | 이하나 | Infra        | 쿠버네티스                           |
-
-<br>
-
-## 서버 트러블 슈팅
-
-### 1.
-
-**이슈 발생 환경**
-
-**이슈 해결 고민 및 해결 방법**
-
-**개선된 사항**
-
-<br>
-
-### 2.
-
-**이슈 발생 환경**
-
-**이슈 해결 고민 및 해결**
-
-**개선된 사항**
-
-<br>
-
-### 3.
-
-**이슈 발생 환경**
-
-**이슈 해결 고민 및 해결**
-
-**개선된 사항**
 
 <br>
 
