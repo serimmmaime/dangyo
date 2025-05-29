@@ -1,4 +1,4 @@
-# 당요 <img src="./resources/cat_fairy.svg" width="40" height="40">
+# 당요 <img src="./resources/cat_fairy.svg" width="50" height="50">
 
 > 혈당 분석과 식단 기록을 통해 당뇨 환자의 건강 관리를 돕는 서비스
 
@@ -6,7 +6,7 @@
 
 ## 📌 프로젝트 소개
 
-**'당요'**는 당뇨 환자의 건강 관리를 돕기 위해해  
+**당요**는 당뇨 환자의 건강 관리를 돕기 위해
 **CGM(연속혈당측정기)을 통한 혈당 분석 및 AI 기반 식단 기록** 서비스를 제공하는 헬스케어 애플리케이션입니다.
 
 ## ✨ 주요 기능
@@ -102,35 +102,33 @@
 
 ### 1. 카카오 로그인
 
-![카카오 로그인]()
-
 <br>
 
 ### 2. 메인 페이지
 
-![메인 페이지](./resources/main.gif)
+<img src="./resources/main.gif" alt="메인 페이지" width="600" />
 
 <br>
 
 ### 3. 혈당 리포트
 
-![혈당 리포트](./resources/glucose_report.gif)
+<img src="./resources/glucose_report.gif" alt="혈당 리포트" width="600" />
 
 <br>
 
 ### 4. 식단 등록
 
-![식단 등록 - 카메라](./resources/meal_registration_camera.gif)
-![식단 등록 - 앨범](./resources/meal_registration_gallery.gif)
+<img src="./resources/meal_registration_camera.gif" alt="식단 등록 - 카메라" width="600" />
+<img src="./resources/meal_registration_gallery.gif" alt="식단 등록 - 앨범" width="600" />
 
 <br>
 
 ### 5. 식단 리포트
 
-![식단 리포트](./resources/meal_report.gif)
+<img src="./resources/meal_report.gif" alt="식단 리포트" width="600" />
 
 <br>
 
 ### 6. 마이페이지
 
-![마이페이지](./resources/mypage.gif)
+<img src="./resources/mypage.gif" alt="마이페이지" width="600" />
