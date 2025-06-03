@@ -13,7 +13,6 @@ export default function LoginPage() {
 
   const handleKakaoLogin = () => {
     Alert.alert('카카오 로그인 버튼 클릭됨', 'OAuth 연동 예정');
-    // 추후 Kakao OAuth API 연동
   };
 
   return (
