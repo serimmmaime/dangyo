@@ -87,10 +87,10 @@ android {
     }
     signingConfigs {
         debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            storeFile file('keystore route')
+            storePassword 'password'
+            keyAlias 'key()'
+            keyPassword 'password'
         }
     }
     buildTypes {
